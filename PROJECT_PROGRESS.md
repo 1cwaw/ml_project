@@ -63,3 +63,7 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - User asked to continue to Step 1 and create a Markdown status file that can be shared with another account.
 - Created the project structure, `.gitignore`, `data/generate_data.py`, `README.md`, and this handoff log; installed the two generator dependencies into `.venv`; successfully generated and verified all eight source data files.
 - Initialized local Git on `main` and committed Step 1 as `0d530e3`. Step 1 is complete. Next: begin Part A data cleaning and audit.
+
+### 14 Dec 2026 — Data location question
+
+- User asked where the generated data is saved. All eight generated source files are under the workspace's `data/` directory: `C:\Users\tejas\Documents\Codex\2026-12-14\thi\data\`.

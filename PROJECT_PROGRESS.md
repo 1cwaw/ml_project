@@ -37,10 +37,13 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Completed Part A: added `src/cleaning.py` and `scripts/partA_clean_and_audit.py`, generated `data/train.csv`, `data/test.csv`, `data/train_imputed.csv`, and `data/test_imputed.csv`, and wrote `reports/partA_data_audit.md`.
 - Part A run results: 11,960 cleaned orders; train/test 9,568/2,392; cancellation rates 0.0654/0.0656; IQR outlier flags 124/30 (retained); imputed copies have zero missing cells; pandas/NumPy summary maximum difference 0.000000000000; both reference joins have zero unmatched rows.
 - Installed SciPy 1.17.1 and scikit-learn 1.9.1 in `.venv` for Part A tests and splitting. README now records the environment and Part A reproduction command.
+- Completed Part B Stage 1 (ETA): added `src/features.py` and `scripts/partB_eta.py`; installed XGBoost 3.0.5; saved `models/eta_pipeline.joblib`; produced `experiments/experiment_log.csv` and `reports/partB_eta_model.md`.
+- ETA results: selected Lasso by the fixed validation split; baseline test RMSE 14.7496 min, selected test RMSE 5.5830 min, MAE 4.1518 min, R² 0.8567, RMSE reduction 62.15% (meets 30% criterion). Linear design rank 31/31; XGBoost early-stopping best iteration 111; RF OOB R² 0.8363 vs fixed-validation R² 0.8358.
+- The experiment log has 62 rows, one `FINAL` row with test metrics, a shared `data/train.csv` SHA-256, exhaustive Ridge/Lasso/ElasticNet grids, KNN k sweep, and a 20-configuration RF randomized search. Test metrics were not used for model selection.
 
 ## Current status and constraints
 
-- Steps 1 and Part A are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
+- Steps 1, Part A, and Part B Stage 1 are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
 - No remote/public GitHub repository has been created or connected yet.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
@@ -54,7 +57,7 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Begin Part B Stage 1: feature engineering and ETA regression using the saved Part A split; never use test metrics to choose features or tune the model.
+1. Begin Part B Stage 2: cancellation-risk modeling, using the same Part A split and only the leak-free order-time features; choose the threshold from training out-of-fold predictions using the specified business costs.
 2. Continue in dependency order: Part B, Part C, Part D, then Part E; the suggested schedule is already compressed because the current date is Dec 14.
 3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
@@ -77,3 +80,11 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Main outputs: `reports/partA_data_audit.md`, `data/train.csv`, `data/test.csv`, `data/train_imputed.csv`, and `data/test_imputed.csv`.
 - Part A script ran successfully with output: cleaned rows 11,960; train/test 9,568/2,392; IQR flags 124/30; imputed missing cells 0/0; maximum pandas/NumPy difference 0.000000000000.
 - Next: Part B Stage 1 ETA model.
+
+### 14 Dec 2026 — Next-step prompt (Part B Stage 1)
+
+- User asked to continue to the next step. Completed ETA feature engineering, candidate comparison/tuning, validation-based selection, final test evaluation, report, experiment log, and saved pipeline.
+- Selected Lasso; baseline test RMSE 14.7496 min, final test RMSE 5.5830 min, MAE 4.1518 min, R² 0.8567, 62.15% RMSE reduction. The 30% target is met.
+- Output files: `src/features.py`, `scripts/partB_eta.py`, `models/eta_pipeline.joblib`, `experiments/experiment_log.csv`, and `reports/partB_eta_model.md`.
+- The user should review and restate qualitative report interpretations in their own words before submission, as required by the capstone brief.
+- Next: Part B Stage 2 cancellation-risk classifier.

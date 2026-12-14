@@ -48,7 +48,7 @@ The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.
 
 ## Project status
 
-Parts A and B Stages 1–3 are complete. The raw orders have been cleaned and audited; the ETA pipeline, cancellation pipeline, neural challenger, and reports are saved. To rerun Part A from the repository root in PowerShell:
+Parts A, B Stages 1–3, and C are complete. The raw orders have been cleaned and audited; the ETA and cancellation models, neural challenger, customer segments, anomaly analysis, restaurant recommender, and reports are saved. To rerun Part A from the repository root in PowerShell:
 
 ```powershell
 $env:PYTHONPATH = "."
@@ -89,3 +89,12 @@ $env:PYTHONPATH = "."
 ```
 
 The MLP reuses the Stage 2 threshold and preprocessing. In the recorded run, logistic regression had higher test PR-AUC and lower cost at that threshold; see `reports/partB_neural_challenger.md` for the full comparison.
+
+To rerun Part C customer segmentation, anomaly detection, and collaborative filtering:
+
+```powershell
+$env:PYTHONPATH = "."
+.\.venv\Scripts\python.exe scripts/partC_customer_intelligence.py
+```
+
+The script regenerates `reports/partC_customer_intelligence.md`. It uses only the supplied deterministic synthetic data; the detector metrics are scored against the planted anomaly labels.

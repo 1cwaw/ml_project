@@ -50,7 +50,7 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Current status and constraints
 
-- Steps 1, Part A, and Part B Stages 1–3 are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
+- Steps 1, Part A, Part B Stages 1–3, and Part C are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
 - No remote/public GitHub repository has been created or connected yet.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
@@ -64,8 +64,8 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Begin Part C: customer segmentation, anomaly detection, and item-based restaurant recommendation using the cleaned orders, customers, anomaly truth, restaurants, and interactions.
-2. Continue in dependency order: Part C, Part D, then Part E; the suggested schedule is already compressed because the current date is Dec 14.
+1. Begin Part D, following the brief's requirements for the retrieval/assistant system, guardrails, and evaluation.
+2. Continue with Part E and deployment/reproduction deliverables after Part D; the suggested schedule is already compressed because the current date is Dec 14.
 3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
 
@@ -111,3 +111,12 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - At Stage 2 threshold 0.10, MLP test PR-AUC/recall/precision/cost are 0.2974/0.9809/0.0750/INR 12,058.95 per 1,000, while logistic regression gives 0.3374/0.6051/0.2194/INR 5,229.93. The report recommends retaining logistic regression.
 - Outputs: `src/neural.py`, `scripts/partB_neural.py`, `models/cancel_mlp.pt`, `reports/partB_neural_challenger.md`.
 - Next: Part C customer segmentation, anomaly detection, and recommendation.
+
+### 14 Dec 2026 — Next-step prompt (Part C)
+
+- User asked to continue. Completed customer segmentation, anomaly detection, and item-based restaurant recommendations using the generated synthetic datasets.
+- Customer K-Means used the four requested standardized behavioral features, K=2–7, 10 initializations, and seed 42. Selected K=3: WCSS falls from 3,587.04 at K=2 to 900.64 at K=3, then only 88.85 further at K=4; Dunn is 0.3342 at K=3 versus 0.1740 at K=2 and 0.0108 at K=4. Profiles, business names/actions, all-component PCA variance, 95% component count, and 2D cluster centroids are in the report.
+- Anomaly scoring used 11,960 cleaned train+test orders and median imputation for the five requested numeric features. Against 120 planted anomaly labels, |z|>3 achieved precision/recall/F1 of 1.000/1.000/1.000; IQR F1 was 0.8696; Isolation Forest at 0.005/0.01/0.02 had F1 0.6667/0.9917/0.6667. The report notes the training order-value skewness of 10.58 and limitations of z-scores under skew/masking.
+- Item-based CF used a seeded 80/20 split. Rating-matrix sparsity is 91.79%; test RMSE was 1.0055 versus 1.1751 for the global-mean baseline. Top-five user recommendations are reported; IDs match the expected tie-breaking behavior for users 1–3.
+- Outputs: `src/customer_intelligence.py`, `scripts/partC_customer_intelligence.py`, and `reports/partC_customer_intelligence.md`. The script ran successfully and regenerates the report.
+- Next: Part D retrieval/assistant, guardrails, and evaluation.

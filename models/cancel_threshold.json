@@ -1,0 +1,11 @@
+{
+  "threshold": 0.1,
+  "selected_model": "Logistic regression (default)",
+  "selection_method": "minimum expected business cost on training out-of-fold probabilities; ties choose lower threshold",
+  "false_negative_cost_inr": 120.0,
+  "false_positive_cost_inr": 15.0,
+  "oof_cost_inr_per_1000": 5640.677257525083,
+  "oof_false_negatives": 275,
+  "oof_false_positives": 1398,
+  "training_positive_rate": 0.06542642140468227
+}

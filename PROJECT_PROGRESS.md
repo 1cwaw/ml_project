@@ -40,10 +40,14 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Completed Part B Stage 1 (ETA): added `src/features.py` and `scripts/partB_eta.py`; installed XGBoost 3.0.5; saved `models/eta_pipeline.joblib`; produced `experiments/experiment_log.csv` and `reports/partB_eta_model.md`.
 - ETA results: selected Lasso by the fixed validation split; baseline test RMSE 14.7496 min, selected test RMSE 5.5830 min, MAE 4.1518 min, R² 0.8567, RMSE reduction 62.15% (meets 30% criterion). Linear design rank 31/31; XGBoost early-stopping best iteration 111; RF OOB R² 0.8363 vs fixed-validation R² 0.8358.
 - The experiment log has 62 rows, one `FINAL` row with test metrics, a shared `data/train.csv` SHA-256, exhaustive Ridge/Lasso/ElasticNet grids, KNN k sweep, and a 20-configuration RF randomized search. Test metrics were not used for model selection.
+- Completed Part B Stage 2: added `src/modeling.py` and `scripts/partB_cancel.py`; saved `models/cancel_pipeline.joblib` and `models/cancel_threshold.json`; wrote `reports/partB_cancel_risk.md`.
+- Cancellation CV selected default logistic regression by mean PR-AUC 0.2635 (fold SD 0.0384); class-weighted RF was second at 0.2546, so the top two are within one fold SD. Cost threshold 0.10 was selected from training OOF probabilities; OOF cost INR 5,640.68/1,000. Test PR-AUC 0.3374; test cost INR 5,229.93/1,000 at 0.10 vs INR 7,261.71/1,000 at 0.50.
+- Stage 2 includes the reporting-only leakage demonstration (ROC-AUC 0.9975 from post-outcome fields), both logistic confusion matrices and hand metric assertions, same-fold five-way CV, pruned tree/Gini check, full OOF threshold sweep, and XGBoost SHAP with a 3-order additivity check (max error 2.22e-06). The cancellation pipeline is about 3.4 KB.
+- Upgraded imbalanced-learn to 0.14.2 because 0.14.0 did not import with scikit-learn 1.9.1. README records the dependency and Stage 2 reproduction command.
 
 ## Current status and constraints
 
-- Steps 1, Part A, and Part B Stage 1 are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
+- Steps 1, Part A, and Part B Stages 1 and 2 are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
 - No remote/public GitHub repository has been created or connected yet.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
@@ -57,7 +61,7 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Begin Part B Stage 2: cancellation-risk modeling, using the same Part A split and only the leak-free order-time features; choose the threshold from training out-of-fold predictions using the specified business costs.
+1. Begin Part B Stage 3: the PyTorch cancellation challenger using the same split and preprocessing, with training-only validation, early stopping, and a comparison at the Stage 2 cost threshold.
 2. Continue in dependency order: Part B, Part C, Part D, then Part E; the suggested schedule is already compressed because the current date is Dec 14.
 3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
@@ -88,3 +92,11 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Output files: `src/features.py`, `scripts/partB_eta.py`, `models/eta_pipeline.joblib`, `experiments/experiment_log.csv`, and `reports/partB_eta_model.md`.
 - The user should review and restate qualitative report interpretations in their own words before submission, as required by the capstone brief.
 - Next: Part B Stage 2 cancellation-risk classifier.
+
+### 14 Dec 2026 — Next-step prompt (Part B Stage 2)
+
+- User asked to proceed. Completed the leak-free cancellation classifier comparison, business-cost threshold selection, interpretable tree comparison, XGBoost SHAP explanations, and saved serving artefacts.
+- Chosen approach: default logistic regression, highest mean five-fold PR-AUC 0.2635; the RF runner-up 0.2546 was within one fold SD. Threshold 0.10 was selected only from training OOF probabilities. Test PR-AUC 0.3374; test cost per 1,000 was INR 5,229.93 at 0.10 and INR 7,261.71 at 0.50.
+- Outputs: `src/modeling.py`, `scripts/partB_cancel.py`, `models/cancel_pipeline.joblib`, `models/cancel_threshold.json`, `reports/partB_cancel_risk.md`.
+- Package compatibility correction: used imbalanced-learn 0.14.2 for scikit-learn 1.9.1 support after 0.14.0 failed to import.
+- Next: Part B Stage 3 PyTorch neural-network challenger.

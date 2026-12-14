@@ -1,0 +1,63 @@
+# Project Progress and Handoff
+
+This is the portable status document for the Zomato Order Intelligence Platform capstone. It is intended to be shared with another account so work can continue with minimal re-explanation.
+
+## Project goal
+
+Build one reproducible public GitHub repository on branch `main` for the synthetic Zomato-style order intelligence capstone. The repository ultimately includes cleaned and split data, ETA and cancellation models (plus a neural challenger), customer segmentation, anomaly detection, restaurant recommendations, a guarded policy support assistant, an API, MLOps checks, responsible-AI documentation, and verification logs. The capstone has five dependent parts: A (data, 10 marks), B (predictive models, 42), C (customer intelligence, 12), D (support assistant, 20), and E (serving/MLOps/responsible AI, 16).
+
+## User preferences and working instructions
+
+- Maintain this file as a handoff log. **On each future user prompt about this project, update the progress section with what changed, decisions, blockers, and the next action.**
+- The user asked to proceed with Step 1: repository setup and source data generation.
+- All reported project results must come from code in the repository and be explainable by the user.
+- Use the provided deterministic synthetic generator unchanged; do not imply the data is real Zomato data.
+- The eventual deliverable is one public GitHub repository on `main`; do not add alternate submission links.
+
+## Workspace and date
+
+- Workspace: `C:\Users\tejas\Documents\Codex\2026-12-14\thi`
+- Current project date: 14 December 2026 (IST)
+- Capstone deadline in the brief: 20 December 2026, 11:59 PM IST.
+- Suggested schedule in the brief: Part A Dec 1–3; Part B Dec 4–11; Part C Dec 12–13; Part D Dec 14–17; Part E Dec 18–19; fresh-clone reproduction/submission Dec 20.
+
+## Completed
+
+- Read the full pasted capstone brief and identified the required repository structure, data flow, major acceptance criteria, and schedule.
+- Created the initial repository directories: `data/`, `src/`, `scripts/`, `reports/`, `experiments/`, `models/`, `prompts/`, `app/`, `guardrails/`, `mlops/`, `tests/`, `docs/`, `logs/`, and `chroma_store/`.
+- Extracted the provided 166-line synthetic generator into `data/generate_data.py` from the pasted brief, preserving its code content.
+- Created an initial `README.md` with the synthetic-data notice, source-file descriptions, `orders.csv` data dictionary, verified regeneration commands, and generator counts.
+- Added `.gitignore` entries for the project virtual environment, Python caches, Chroma store, prediction log, and workspace-only folders.
+- Created a project-local `.venv` with Python 3.11.9.
+- Installed NumPy 2.4.6 and pandas 3.1.2 into `.venv` after the initial sandboxed network attempt failed.
+- Ran `data/generate_data.py` successfully. It reported 12,400 order rows, 12,000 unique IDs, 400 duplicates, cancellation rate 0.0653, 240 restaurants, 1,800 customers, 19,694 interactions, sparsity 0.9179, 600 tickets, 18 policy documents, and 16 golden questions.
+- Verified all eight generated files exist and their row/record counts match the generator's expected structure.
+
+## Current status and constraints
+
+- Step 1 source-data generation is complete. The system Python itself still lacks NumPy/pandas; use `.venv` for subsequent project commands.
+- A local Git repository has not yet been initialized, and no remote/public GitHub repository has been created.
+- The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
+
+## Key data facts from the brief
+
+- Generator seed is 2026; it writes six CSV files and two JSON files: `restaurants.csv`, `customers.csv`, `orders.csv`, `anomaly_truth.csv`, `interactions.csv`, `tickets.csv`, `help_center.json`, and `golden_set.json`.
+- The raw orders are designed to contain 12,400 rows: 12,000 unique orders plus 400 exact duplicates. There are deliberate mixed date formats, city variants, text-formatted order values, missing data, 25 zero-item orders, 15 negative-distance orders, and 120 planted anomalous baskets.
+- `refund_issued` is post-outcome and leaky for order-time modeling. Cancellation is rare (reference rate about 6.5%).
+- The interaction panel's `user_id` is unrelated to `customers.csv` `customer_id`.
+- No API keys or paid services are required. The brief permits a deterministic assistant stub and other documented local fallbacks.
+
+## Next actions
+
+1. Initialize the local Git repository on `main` (unless an existing project repository should be used) and keep `.venv/` and workspace-only folders out of commits.
+2. Proceed to Part A cleaning/audit; the raw source files now exist. Keep the train/test split and every learned statistic consistent with the training-only rules in the brief.
+3. Continue in dependency order: Parts A, B, C, D, then E; the suggested schedule is already compressed because the current date is Dec 14.
+4. Update this handoff file after each project prompt with completed work and the next concrete action.
+
+## Prompt-by-prompt progress log
+
+### 14 Dec 2026 — Project setup prompt
+
+- User asked to continue to Step 1 and create a Markdown status file that can be shared with another account.
+- Created the project structure, `.gitignore`, `data/generate_data.py`, `README.md`, and this handoff log; installed the two generator dependencies into `.venv` and successfully generated/verified all eight source data files.
+- Step 1 is complete. Next: initialize Git on `main`, then begin Part A data cleaning and audit.

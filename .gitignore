@@ -1,0 +1,14 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local generated runtime state
+chroma_store/
+logs/predictions.jsonl
+
+# Workspace-only files
+work/
+outputs/

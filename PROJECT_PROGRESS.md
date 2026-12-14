@@ -32,11 +32,13 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Installed NumPy 2.4.6 and pandas 3.1.2 into `.venv` after the initial sandboxed network attempt failed.
 - Ran `data/generate_data.py` successfully. It reported 12,400 order rows, 12,000 unique IDs, 400 duplicates, cancellation rate 0.0653, 240 restaurants, 1,800 customers, 19,694 interactions, sparsity 0.9179, 600 tickets, 18 policy documents, and 16 golden questions.
 - Verified all eight generated files exist and their row/record counts match the generator's expected structure.
+- Verified the saved generator's SHA-256 against the generator text in the supplied brief: `84057653E0B4E86BDF153E13D3BE7A55580D44242E2814DF267301ADFDF9052F`.
+- Initialized the local Git repository on branch `main` and committed the Step 1 files as `0d530e3` (`Add synthetic project data and setup docs`). The working tree was clean after this commit.
 
 ## Current status and constraints
 
 - Step 1 source-data generation is complete. The system Python itself still lacks NumPy/pandas; use `.venv` for subsequent project commands.
-- A local Git repository has not yet been initialized, and no remote/public GitHub repository has been created.
+- No remote/public GitHub repository has been created or connected yet.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
 ## Key data facts from the brief
@@ -49,9 +51,9 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Initialize the local Git repository on `main` (unless an existing project repository should be used) and keep `.venv/` and workspace-only folders out of commits.
-2. Proceed to Part A cleaning/audit; the raw source files now exist. Keep the train/test split and every learned statistic consistent with the training-only rules in the brief.
-3. Continue in dependency order: Parts A, B, C, D, then E; the suggested schedule is already compressed because the current date is Dec 14.
+1. Proceed to Part A cleaning/audit; the raw source files now exist. Keep the train/test split and every learned statistic consistent with the training-only rules in the brief.
+2. Continue in dependency order: Parts A, B, C, D, then E; the suggested schedule is already compressed because the current date is Dec 14.
+3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
 
 ## Prompt-by-prompt progress log
@@ -59,5 +61,5 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 ### 14 Dec 2026 — Project setup prompt
 
 - User asked to continue to Step 1 and create a Markdown status file that can be shared with another account.
-- Created the project structure, `.gitignore`, `data/generate_data.py`, `README.md`, and this handoff log; installed the two generator dependencies into `.venv` and successfully generated/verified all eight source data files.
-- Step 1 is complete. Next: initialize Git on `main`, then begin Part A data cleaning and audit.
+- Created the project structure, `.gitignore`, `data/generate_data.py`, `README.md`, and this handoff log; installed the two generator dependencies into `.venv`; successfully generated and verified all eight source data files.
+- Initialized local Git on `main` and committed Step 1 as `0d530e3`. Step 1 is complete. Next: begin Part A data cleaning and audit.

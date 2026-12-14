@@ -34,10 +34,13 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Verified all eight generated files exist and their row/record counts match the generator's expected structure.
 - Verified the saved generator's SHA-256 against the generator text in the supplied brief: `84057653E0B4E86BDF153E13D3BE7A55580D44242E2814DF267301ADFDF9052F`.
 - Initialized the local Git repository on branch `main` and committed the Step 1 files as `0d530e3` (`Add synthetic project data and setup docs`). The working tree was clean after this commit.
+- Completed Part A: added `src/cleaning.py` and `scripts/partA_clean_and_audit.py`, generated `data/train.csv`, `data/test.csv`, `data/train_imputed.csv`, and `data/test_imputed.csv`, and wrote `reports/partA_data_audit.md`.
+- Part A run results: 11,960 cleaned orders; train/test 9,568/2,392; cancellation rates 0.0654/0.0656; IQR outlier flags 124/30 (retained); imputed copies have zero missing cells; pandas/NumPy summary maximum difference 0.000000000000; both reference joins have zero unmatched rows.
+- Installed SciPy 1.17.1 and scikit-learn 1.9.1 in `.venv` for Part A tests and splitting. README now records the environment and Part A reproduction command.
 
 ## Current status and constraints
 
-- Step 1 source-data generation is complete. The system Python itself still lacks NumPy/pandas; use `.venv` for subsequent project commands.
+- Steps 1 and Part A are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
 - No remote/public GitHub repository has been created or connected yet.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
@@ -51,8 +54,8 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Proceed to Part A cleaning/audit; the raw source files now exist. Keep the train/test split and every learned statistic consistent with the training-only rules in the brief.
-2. Continue in dependency order: Parts A, B, C, D, then E; the suggested schedule is already compressed because the current date is Dec 14.
+1. Begin Part B Stage 1: feature engineering and ETA regression using the saved Part A split; never use test metrics to choose features or tune the model.
+2. Continue in dependency order: Part B, Part C, Part D, then Part E; the suggested schedule is already compressed because the current date is Dec 14.
 3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
 
@@ -67,3 +70,10 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 ### 14 Dec 2026 — Data location question
 
 - User asked where the generated data is saved. All eight generated source files are under the workspace's `data/` directory: `C:\Users\tejas\Documents\Codex\2026-12-14\thi\data\`.
+
+### 14 Dec 2026 — Next-step prompt (Part A)
+
+- User asked to proceed to the next step after setup. Completed Part A end to end: cleaning, split, outlier flags, training-only imputation, reference joins, matching pandas/NumPy summaries, exploratory analysis, data-quality table, hypothesis tests, confidence interval, and report.
+- Main outputs: `reports/partA_data_audit.md`, `data/train.csv`, `data/test.csv`, `data/train_imputed.csv`, and `data/test_imputed.csv`.
+- Part A script ran successfully with output: cleaned rows 11,960; train/test 9,568/2,392; IQR flags 124/30; imputed missing cells 0/0; maximum pandas/NumPy difference 0.000000000000.
+- Next: Part B Stage 1 ETA model.

@@ -8,11 +8,11 @@ All source data is synthetic and generated deterministically by `data/generate_d
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy pandas
+.\.venv\Scripts\python.exe -m pip install numpy==2.4.6 pandas==3.1.2 scipy==1.17.1 scikit-learn==1.9.1
 .\.venv\Scripts\python.exe data/generate_data.py
 ```
 
-The verified run used Python 3.11.9, NumPy 2.4.6, and pandas 3.1.2. It produced 12,400 raw order rows (12,000 unique IDs and 400 exact duplicate rows), 19,694 interactions, 600 tickets, 18 policy documents, and 16 golden questions. The generated files are:
+The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1, and scikit-learn 1.9.1. The generator produced 12,400 raw order rows (12,000 unique IDs and 400 exact duplicate rows), 19,694 interactions, 600 tickets, 18 policy documents, and 16 golden questions. The generated files are:
 
 | File | Contents |
 |---|---|
@@ -48,4 +48,11 @@ The verified run used Python 3.11.9, NumPy 2.4.6, and pandas 3.1.2. It produced 
 
 ## Project status
 
-The repository and initial data-generation setup are in progress. See [`PROJECT_PROGRESS.md`](PROJECT_PROGRESS.md) for the current handoff status, completed work, blockers, and next actions.
+Part A is complete: the raw order data has been cleaned and audited, the shared stratified split and train-only imputed files are saved, and the Part A report is reproducible. To rerun Part A from the repository root in PowerShell:
+
+```powershell
+$env:PYTHONPATH = "."
+.\.venv\Scripts\python.exe scripts/partA_clean_and_audit.py
+```
+
+The script prints the cleaned row count, split sizes, outlier counts, zero-missing imputation result, and NumPy/pandas agreement. Details and actual results are in `reports/partA_data_audit.md`. See [`PROJECT_PROGRESS.md`](PROJECT_PROGRESS.md) for the current handoff state and next actions.

@@ -44,10 +44,13 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Cancellation CV selected default logistic regression by mean PR-AUC 0.2635 (fold SD 0.0384); class-weighted RF was second at 0.2546, so the top two are within one fold SD. Cost threshold 0.10 was selected from training OOF probabilities; OOF cost INR 5,640.68/1,000. Test PR-AUC 0.3374; test cost INR 5,229.93/1,000 at 0.10 vs INR 7,261.71/1,000 at 0.50.
 - Stage 2 includes the reporting-only leakage demonstration (ROC-AUC 0.9975 from post-outcome fields), both logistic confusion matrices and hand metric assertions, same-fold five-way CV, pruned tree/Gini check, full OOF threshold sweep, and XGBoost SHAP with a 3-order additivity check (max error 2.22e-06). The cancellation pipeline is about 3.4 KB.
 - Upgraded imbalanced-learn to 0.14.2 because 0.14.0 did not import with scikit-learn 1.9.1. README records the dependency and Stage 2 reproduction command.
+- Completed Part B Stage 3: installed PyTorch 2.14.1 CPU build; added `src/neural.py` and `scripts/partB_neural.py`; saved `models/cancel_mlp.pt` and wrote `reports/partB_neural_challenger.md`.
+- MLP details/results: 30 inputs, 4,289 parameters by both formula and PyTorch; positive weight 14.2774; best validation PR-AUC 0.2782 at epoch 15; early stop at epoch 23; checkpoint reload logit difference 0. Test at the unchanged 0.10 threshold: MLP PR-AUC 0.2974, recall 0.9809, precision 0.0750, cost INR 12,058.95/1,000 versus Stage 2 logistic PR-AUC 0.3374, recall 0.6051, precision 0.2194, cost INR 5,229.93/1,000. Report recommends retaining logistic regression.
+- README now records the CPU PyTorch install command and Stage 3 reproduction command.
 
 ## Current status and constraints
 
-- Steps 1, Part A, and Part B Stages 1 and 2 are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
+- Steps 1, Part A, and Part B Stages 1–3 are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
 - No remote/public GitHub repository has been created or connected yet.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
@@ -61,8 +64,8 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Begin Part B Stage 3: the PyTorch cancellation challenger using the same split and preprocessing, with training-only validation, early stopping, and a comparison at the Stage 2 cost threshold.
-2. Continue in dependency order: Part B, Part C, Part D, then Part E; the suggested schedule is already compressed because the current date is Dec 14.
+1. Begin Part C: customer segmentation, anomaly detection, and item-based restaurant recommendation using the cleaned orders, customers, anomaly truth, restaurants, and interactions.
+2. Continue in dependency order: Part C, Part D, then Part E; the suggested schedule is already compressed because the current date is Dec 14.
 3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
 
@@ -100,3 +103,11 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Outputs: `src/modeling.py`, `scripts/partB_cancel.py`, `models/cancel_pipeline.joblib`, `models/cancel_threshold.json`, `reports/partB_cancel_risk.md`.
 - Package compatibility correction: used imbalanced-learn 0.14.2 for scikit-learn 1.9.1 support after 0.14.0 failed to import.
 - Next: Part B Stage 3 PyTorch neural-network challenger.
+
+### 14 Dec 2026 — Next-step prompt (Part B Stage 3)
+
+- User asked to proceed. Completed the PyTorch MLP challenger with the prescribed architecture, positive-class-weighted BCE, DataLoader training, scheduler, validation PR-AUC early stopping, checkpoint reload check, and same-threshold test comparison.
+- Installed the CPU-only PyTorch 2.14.1 build. Best validation PR-AUC 0.2782 at epoch 15; early stopping at epoch 23. The parameter formula and tensor count both equal 4,289; reloaded validation logits match exactly.
+- At Stage 2 threshold 0.10, MLP test PR-AUC/recall/precision/cost are 0.2974/0.9809/0.0750/INR 12,058.95 per 1,000, while logistic regression gives 0.3374/0.6051/0.2194/INR 5,229.93. The report recommends retaining logistic regression.
+- Outputs: `src/neural.py`, `scripts/partB_neural.py`, `models/cancel_mlp.pt`, `reports/partB_neural_challenger.md`.
+- Next: Part C customer segmentation, anomaly detection, and recommendation.

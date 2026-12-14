@@ -12,7 +12,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe data/generate_data.py
 ```
 
-The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1, scikit-learn 1.9.1, XGBoost 3.0.5, imbalanced-learn 0.14.2, and SHAP 0.49.1. The generator produced 12,400 raw order rows (12,000 unique IDs and 400 exact duplicate rows), 19,694 interactions, 600 tickets, 18 policy documents, and 16 golden questions. The generated files are:
+The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1, scikit-learn 1.9.1, XGBoost 3.0.5, imbalanced-learn 0.14.2, SHAP 0.49.1, and PyTorch 2.14.1 CPU. The generator produced 12,400 raw order rows (12,000 unique IDs and 400 exact duplicate rows), 19,694 interactions, 600 tickets, 18 policy documents, and 16 golden questions. The generated files are:
 
 | File | Contents |
 |---|---|
@@ -48,7 +48,7 @@ The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.
 
 ## Project status
 
-Parts A and B Stages 1 and 2 are complete. The raw orders have been cleaned and audited; the ETA and cancellation-risk pipelines and reports are saved. To rerun Part A from the repository root in PowerShell:
+Parts A and B Stages 1–3 are complete. The raw orders have been cleaned and audited; the ETA pipeline, cancellation pipeline, neural challenger, and reports are saved. To rerun Part A from the repository root in PowerShell:
 
 ```powershell
 $env:PYTHONPATH = "."
@@ -74,3 +74,18 @@ $env:PYTHONPATH = "."
 ```
 
 The selected classifier is default logistic regression by mean five-fold PR-AUC; its cost threshold is saved in `models/cancel_threshold.json`. Full results are in `reports/partB_cancel_risk.md`.
+
+To install the CPU-only PyTorch build used by the neural challenger, run:
+
+```powershell
+python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+```
+
+To rerun the PyTorch challenger and regenerate its checkpoint and report:
+
+```powershell
+$env:PYTHONPATH = "."
+.venv/Scripts/python.exe scripts/partB_neural.py
+```
+
+The MLP reuses the Stage 2 threshold and preprocessing. In the recorded run, logistic regression had higher test PR-AUC and lower cost at that threshold; see `reports/partB_neural_challenger.md` for the full comparison.

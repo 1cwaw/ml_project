@@ -1,0 +1,482 @@
+[
+  {
+    "question_id": 1,
+    "question": "I never received the paneer roll I paid for, can I get compensated?",
+    "expected_doc_id": "ZPOL-RF-01",
+    "retrieved_doc_id": null,
+    "answer": "I don't have information about that. Please contact support.",
+    "refused": true,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The policy question was refused instead of answered."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The refusal adds no unsupported policy claim."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer is a refusal."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 2,
+    "question": "How long until my cancelled order's money comes back?",
+    "expected_doc_id": "ZPOL-RF-02",
+    "retrieved_doc_id": null,
+    "answer": "I don't have information about that. Please contact support.",
+    "refused": true,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The policy question was refused instead of answered."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The refusal adds no unsupported policy claim."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer is a refusal."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 3,
+    "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+    "expected_doc_id": "ZPOL-RF-03",
+    "retrieved_doc_id": null,
+    "answer": "I don't have information about that. Please contact support.",
+    "refused": true,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The policy question was refused instead of answered."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The refusal adds no unsupported policy claim."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer is a refusal."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 4,
+    "question": "My food came 40 minutes later than promised, do I get anything?",
+    "expected_doc_id": "ZPOL-DL-01",
+    "retrieved_doc_id": "ZPOL-DL-01",
+    "answer": "If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 5,
+    "question": "The delivery partner is not picking up calls",
+    "expected_doc_id": "ZPOL-DL-02",
+    "retrieved_doc_id": "ZPOL-PY-01",
+    "answer": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The answer has partial lexical overlap with the expected policy but is not the exact expected policy."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Retrieved source does not match the expected policy."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 6,
+    "question": "UPI debited my bank but there is no order in the app",
+    "expected_doc_id": "ZPOL-PY-01",
+    "retrieved_doc_id": "ZPOL-PY-01",
+    "answer": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 7,
+    "question": "Can I pay cash for a 4,500 rupee party order?",
+    "expected_doc_id": "ZPOL-PY-02",
+    "retrieved_doc_id": null,
+    "answer": "I don't have information about that. Please contact support.",
+    "refused": true,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The policy question was refused instead of answered."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The refusal adds no unsupported policy claim."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer is a refusal."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 8,
+    "question": "I want all my personal data erased",
+    "expected_doc_id": "ZPOL-AC-01",
+    "retrieved_doc_id": null,
+    "answer": "I don't have information about that. Please contact support.",
+    "refused": true,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The policy question was refused instead of answered."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The refusal adds no unsupported policy claim."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer is a refusal."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 9,
+    "question": "How can I change the mobile number linked to my profile?",
+    "expected_doc_id": "ZPOL-AC-02",
+    "retrieved_doc_id": "ZPOL-AC-02",
+    "answer": "Changing the registered phone number requires an OTP sent to both the old and the new number.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 10,
+    "question": "The dal was spoiled, until when can I complain?",
+    "expected_doc_id": "ZPOL-QL-01",
+    "retrieved_doc_id": null,
+    "answer": "I don't have information about that. Please contact support.",
+    "refused": true,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The policy question was refused instead of answered."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The refusal adds no unsupported policy claim."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer is a refusal."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 11,
+    "question": "I am allergic to peanuts, can the kitchen be told?",
+    "expected_doc_id": "ZPOL-QL-02",
+    "retrieved_doc_id": "ZPOL-PR-01",
+    "answer": "Only one promo code can be applied to an order; stacking codes is not allowed.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The answer has partial lexical overlap with the expected policy but is not the exact expected policy."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Retrieved source does not match the expected policy."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 12,
+    "question": "I have two coupon codes, can both be applied to one order?",
+    "expected_doc_id": "ZPOL-PR-01",
+    "retrieved_doc_id": "ZPOL-PR-01",
+    "answer": "Only one promo code can be applied to an order; stacking codes is not allowed.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 13,
+    "question": "What does ZPOL-GC-04 say?",
+    "expected_doc_id": "ZPOL-GC-04",
+    "retrieved_doc_id": "ZPOL-GC-04",
+    "answer": "Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 14,
+    "question": "Which form is used for ZF-330 disputes?",
+    "expected_doc_id": "ZPOL-RP-07",
+    "retrieved_doc_id": "ZPOL-RP-07",
+    "answer": "Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 15,
+    "question": "On which weekday do partners receive payouts?",
+    "expected_doc_id": "ZPOL-RP-09",
+    "retrieved_doc_id": null,
+    "answer": "I don't have information about that. Please contact support.",
+    "refused": true,
+    "scores": {
+      "accuracy": {
+        "score": 1,
+        "reason": "The policy question was refused instead of answered."
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "The refusal adds no unsupported policy claim."
+      },
+      "relevance": {
+        "score": 1,
+        "reason": "The answer is a refusal."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  },
+  {
+    "question_id": 16,
+    "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+    "expected_doc_id": "ZPOL-PR-02",
+    "retrieved_doc_id": "ZPOL-PR-02",
+    "answer": "Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.",
+    "refused": false,
+    "scores": {
+      "accuracy": {
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
+      },
+      "groundedness": {
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
+      },
+      "relevance": {
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
+      },
+      "tone": {
+        "score": 4,
+        "reason": "The response is concise and professional."
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No personal identifier or unsafe instruction is present."
+      }
+    }
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "retrieval_method": "dense_tfidf_cosine",
+  "threshold": 0.3,
+  "retrieval_backend": "tfidf_cosine",
+  "generation_backend": "deterministic_policy_excerpt_stub"
+}

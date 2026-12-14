@@ -24,6 +24,7 @@ The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.
 | `data/anomaly_truth.csv` | IDs of the orders with deliberately injected anomalous baskets; use only to evaluate anomaly detectors. |
 | `data/help_center.json` | 18 synthetic policy documents. |
 | `data/golden_set.json` | 16 support questions with their expected policy document IDs. |
+| `data/oos_questions.json` | Eight near- and far-domain questions used to tune the refusal threshold. |
 
 ### `orders.csv` data dictionary
 
@@ -48,7 +49,7 @@ The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.
 
 ## Project status
 
-Parts A, B Stages 1–3, and C are complete. The raw orders have been cleaned and audited; the ETA and cancellation models, neural challenger, customer segments, anomaly analysis, restaurant recommender, and reports are saved. To rerun Part A from the repository root in PowerShell:
+Parts A, B Stages 1–3, C, and D are complete. The raw orders have been cleaned and audited; the ETA and cancellation models, neural challenger, customer segments, anomaly analysis, restaurant recommender, policy assistant, guardrails, and reports are saved. To rerun Part A from the repository root in PowerShell:
 
 ```powershell
 $env:PYTHONPATH = "."
@@ -98,3 +99,18 @@ $env:PYTHONPATH = "."
 ```
 
 The script regenerates `reports/partC_customer_intelligence.md`. It uses only the supplied deterministic synthetic data; the detector metrics are scored against the planted anomaly labels.
+
+### Part D support assistant
+
+The Hugging Face model probe failed because the model host could not be resolved from this environment. The documented free fallbacks are used: deterministic ticket-triage, grounded-answer, and overlap-judge stubs; normalized TF-IDF vectors for dense retrieval; and no cross-encoder (the fourth retrieval row equals the hybrid row). ChromaDB 1.5.9 stores the cosine index locally in the ignored `chroma_store/` directory.
+
+Install the Part D vector store dependency, then rebuild and evaluate the assistant:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install chromadb==1.5.9
+$env:PYTHONPATH = "."
+.\.venv\Scripts\python.exe scripts/partD_build_index.py
+.\.venv\Scripts\python.exe scripts/partD_support_assistant.py
+```
+
+The build script reports `count=18`, normalized vector dimension 201, and the category-filtered query (which ranks `ZPOL-RF-01` first). The evaluation script prints both 100-ticket triage accuracies (1.0000/1.0000), the selected retriever/threshold (dense TF-IDF/0.30), and the threshold result (9/16 golden answered, 5/8 OOS refused); it regenerates `reports/partD_support_assistant.md`, `reports/partD_judge_outputs.json`, and `models/support_assistant_config.json`. Before submission, review the report, replace the eight explicitly provisional reviewer scores with your own ratings, and rewrite the interpretations in your own words.

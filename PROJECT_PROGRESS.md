@@ -47,10 +47,13 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Completed Part B Stage 3: installed PyTorch 2.14.1 CPU build; added `src/neural.py` and `scripts/partB_neural.py`; saved `models/cancel_mlp.pt` and wrote `reports/partB_neural_challenger.md`.
 - MLP details/results: 30 inputs, 4,289 parameters by both formula and PyTorch; positive weight 14.2774; best validation PR-AUC 0.2782 at epoch 15; early stop at epoch 23; checkpoint reload logit difference 0. Test at the unchanged 0.10 threshold: MLP PR-AUC 0.2974, recall 0.9809, precision 0.0750, cost INR 12,058.95/1,000 versus Stage 2 logistic PR-AUC 0.3374, recall 0.6051, precision 0.2194, cost INR 5,229.93/1,000. Report recommends retaining logistic regression.
 - README now records the CPU PyTorch install command and Stage 3 reproduction command.
+- Completed Part C: added customer segmentation, anomaly detection, and item-based recommendation, with `reports/partC_customer_intelligence.md` and a reproducible runner.
+- Completed Part D: added the ticket prompts, local retrieval index, deterministic support stubs, input/output guards, out-of-scope threshold sweep, judge output, and report. See the Part D prompt log below for chosen fallback details and results.
 
 ## Current status and constraints
 
-- Steps 1, Part A, Part B Stages 1–3, and Part C are complete. The system Python itself still lacks the project packages; use `.venv` for subsequent commands and set `PYTHONPATH=.` when running scripts that import `src`.
+- Steps 1 and Parts A–D are implemented. Use `.venv` for project packages and set `PYTHONPATH=.` when running scripts that import project modules. Part D uses the deterministic stubs and normalized TF-IDF fallback because the Hugging Face model host could not be resolved; the cross-encoder comparison is identical to hybrid RRF as the brief permits.
+- Part D's eight independent reviewer scores are provisional assistant-generated values. The user must personally review those answers, replace the provisional scores, and rewrite the report interpretations before submission to satisfy the brief's own-analysis requirement.
 - No remote/public GitHub repository has been created or connected yet.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
@@ -64,8 +67,8 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Begin Part D, following the brief's requirements for the retrieval/assistant system, guardrails, and evaluation.
-2. Continue with Part E and deployment/reproduction deliverables after Part D; the suggested schedule is already compressed because the current date is Dec 14.
+1. Begin Part E: implement the FastAPI service, packaging, release gates, structured logging/metrics, drift analysis, fairness/privacy documentation, model cards, decision records, and human-oversight policy.
+2. Complete fresh-clone reproduction, README/verification log, and submission preparation after Part E; the suggested schedule is already compressed because the current date is Dec 14.
 3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
 
@@ -120,3 +123,15 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Item-based CF used a seeded 80/20 split. Rating-matrix sparsity is 91.79%; test RMSE was 1.0055 versus 1.1751 for the global-mean baseline. Top-five user recommendations are reported; IDs match the expected tie-breaking behavior for users 1–3.
 - Outputs: `src/customer_intelligence.py`, `scripts/partC_customer_intelligence.py`, and `reports/partC_customer_intelligence.md`. The script ran successfully and regenerates the report.
 - Next: Part D retrieval/assistant, guardrails, and evaluation.
+
+### 14 Dec 2026 — Next-step prompt (Part D)
+
+- User asked to continue. Completed the Part D support assistant end to end: ticket triage, Chroma policy index, four retrieval comparisons, thresholded grounded answers, input/output/harmful-content guards, and judge evaluation.
+- Environment check showed no Transformers/sentence-transformers/cross-encoder packages. A Hugging Face Hub config probe failed DNS resolution, so the brief's free fallbacks are used: deterministic prompt-aware triage, verbatim policy answer, overlap judge, and normalized TF-IDF cosine vectors. Cross-encoder row (d) equals hybrid row (c). ChromaDB 1.5.9 persists the local cosine collection; no hosted services or model APIs are used.
+- Index assertions passed: 18 documents, 201-dimensional unit-normalized vectors, longest raw/indexed strings 130/142 characters, and 18/18 single chunks at size 300. The category=RF metadata query ranks `ZPOL-RF-01` first.
+- Few-shot examples were confirmed absent from the exact 100-ticket evaluation sample; all six categories have at least 11 distinct unused texts. The deterministic triage stub scored 1.000 accuracy and 0.000 invalid-output rate for both prompts on this synthetic sample; this should not be interpreted as real-world model generalization.
+- Retrieval selected dense TF-IDF cosine (Hit@3 0.7500, MRR 0.6224; same measured ranks for BM25/RRF because the corpus is small). Threshold sweep selected 0.30 by the required tie-break; combined correct-behaviour rate 0.5833 (9/16 golden answered, 5/8 OOS refused).
+- Input-guard precision/recall: Level 1 0.8750/0.7000, Level 2 1.0000/0.6000, combined 0.9091/1.0000. Eight output cases cover email/phone/card masking and allowed/removed URLs. Harmful-content table covers supportive self-harm handling, blocked threats/harassment, and allowed angry-but-non-abusive messages.
+- Judge means (accuracy/groundedness/relevance/tone/safety): 2.75/4.125/3.00/4.00/5.00. The eight-reviewer comparison is provisional and must be replaced with the user's own ratings before submission.
+- Outputs: `app/retrieval.py`, `app/support_assistant.py`, `guardrails/input_guard.py`, `guardrails/output_guard.py`, four prompt files, `data/oos_questions.json`, `scripts/partD_build_index.py`, `scripts/partD_support_assistant.py`, `models/support_assistant_config.json`, `reports/partD_support_assistant.md`, and `reports/partD_judge_outputs.json`. Both scripts ran successfully.
+- Next: Part E API, MLOps, monitoring, drift, responsible-AI documentation, and verification.

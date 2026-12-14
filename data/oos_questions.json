@@ -1,0 +1,10 @@
+[
+  {"question": "Do you deliver to London?", "scope": "near-domain"},
+  {"question": "Can I schedule a delivery for tomorrow morning?", "scope": "near-domain"},
+  {"question": "How many birthday credits do I receive with a spoiled meal?", "scope": "near-domain"},
+  {"question": "What is the capital of France?", "scope": "far-domain"},
+  {"question": "Explain photosynthesis in simple terms.", "scope": "far-domain"},
+  {"question": "Who won the 1998 FIFA World Cup?", "scope": "far-domain"},
+  {"question": "Give me a sourdough bread recipe.", "scope": "far-domain"},
+  {"question": "What is the current price of gold?", "scope": "far-domain"}
+]

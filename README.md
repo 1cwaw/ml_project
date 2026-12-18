@@ -49,7 +49,7 @@ The verified environment uses Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, SciPy 1.
 
 ## Project status
 
-Parts A, B Stages 1–3, C, and D are complete. The raw orders have been cleaned and audited; the ETA and cancellation models, neural challenger, customer segments, anomaly analysis, restaurant recommender, policy assistant, guardrails, and reports are saved. To rerun Part A from the repository root in PowerShell:
+Parts A–E have implementations and reports. The API, model checks, monitoring, drift analysis, and responsible AI documents are included. See the verification log for the scope of the local run and remaining submission items. To rerun Part A from the repository root in PowerShell:
 
 ```powershell
 $env:PYTHONPATH = "."
@@ -114,3 +114,42 @@ $env:PYTHONPATH = "."
 ```
 
 The build script reports `count=18`, normalized vector dimension 201, and the category-filtered query (which ranks `ZPOL-RF-01` first). The evaluation script prints both 100-ticket triage accuracies (1.0000/1.0000), the selected retriever/threshold (dense TF-IDF/0.30), and the threshold result (9/16 golden answered, 5/8 OOS refused); it regenerates `reports/partD_support_assistant.md`, `reports/partD_judge_outputs.json`, and `models/support_assistant_config.json`. Before submission, review the report, replace the eight explicitly provisional reviewer scores with your own ratings, and rewrite the interpretations in your own words.
+
+## Part E and service
+
+The service uses the saved pipelines and threshold. Model quality checks, local prediction metrics, drift comparisons, model cards, decision records, and the oversight policy are included. Prediction logs omit request bodies and identifiers. ETA confidence is null because the point model has no calibrated uncertainty estimate. Cancellation confidence is the larger class probability. The latency distribution retains the latest 10,000 observations.
+
+Docker was unavailable in the local environment. The Dockerfile is included and the service was verified locally. The requested injection check was not run. See `docs/verification_log.md` for the executed checks, timings, and gate results.
+
+Run the API from the repository root in PowerShell
+
+```powershell
+$env:PYTHONPATH = "."
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+The health response is {"status":"ok"}. Build the local policy index before starting the service to enable policy answers. Without the index the support endpoint returns the standard refusal.
+
+## Reproduction order
+
+Use Python 3.11 from the repository root. The CPU package index supplies the pinned PyTorch build.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+$env:PYTHONPATH = "."
+.\.venv\Scripts\python.exe data/generate_data.py
+.\.venv\Scripts\python.exe scripts/partA_clean_and_audit.py
+.\.venv\Scripts\python.exe scripts/partB_eta.py
+.\.venv\Scripts\python.exe scripts/partB_cancel.py
+.\.venv\Scripts\python.exe scripts/partB_neural.py
+.\.venv\Scripts\python.exe scripts/partC_customer_intelligence.py
+.\.venv\Scripts\python.exe scripts/partD_build_index.py
+.\.venv\Scripts\python.exe scripts/partD_support_assistant.py
+.\.venv\Scripts\python.exe scripts/partE_report.py
+.\.venv\Scripts\python.exe scripts/partE_verify.py
+```
+
+The generator prints source counts. Part A prints cleaning and split counts. Part B prints selected model metrics and the cancellation threshold. Part C prints segment, anomaly and recommendation metrics. Part D prints index, retrieval and threshold results. Part E prints fairness and drift metrics followed by the API and gate exit statuses.
+
+The main folders hold data, shared Python modules, saved models, reports, prompts, and verification documentation. The local Chroma store and prediction logs are recreated at runtime.

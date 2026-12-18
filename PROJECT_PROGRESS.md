@@ -17,7 +17,7 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 ## Workspace and date
 
 - Workspace: `C:\Users\tejas\Documents\Codex\2026-12-14\thi`
-- Current project date: 14 December 2026 (IST)
+- Current project date: 18 December 2026 (IST)
 - Capstone deadline in the brief: 20 December 2026, 11:59 PM IST.
 - Suggested schedule in the brief: Part A Dec 1–3; Part B Dec 4–11; Part C Dec 12–13; Part D Dec 14–17; Part E Dec 18–19; fresh-clone reproduction/submission Dec 20.
 
@@ -52,9 +52,10 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Current status and constraints
 
-- Steps 1 and Parts A–D are implemented. Use `.venv` for project packages and set `PYTHONPATH=.` when running scripts that import project modules. Part D uses the deterministic stubs and normalized TF-IDF fallback because the Hugging Face model host could not be resolved; the cross-encoder comparison is identical to hybrid RRF as the brief permits.
+- Steps 1 and Parts A–E have implementations and reports. Use `.venv` for project packages and set `PYTHONPATH=.` when running scripts that import project modules. Part D uses the deterministic stubs and normalized TF-IDF fallback because the Hugging Face model host could not be resolved; the cross-encoder comparison is identical to hybrid RRF as the brief permits.
 - Part D's eight independent reviewer scores are provisional assistant-generated values. The user must personally review those answers, replace the provisional scores, and rewrite the report interpretations before submission to satisfy the brief's own-analysis requirement.
 - No remote/public GitHub repository has been created or connected yet.
+- Docker is unavailable in this environment. The local API and model checks ran successfully. The requested injection check was not run. ETA confidence is null because the saved point model has no calibrated uncertainty estimate.
 - The brief requires at least 12 meaningful commits on 8 different calendar days between Dec 1 and Dec 20. Starting in this fresh workspace on Dec 14 leaves only 7 calendar dates through the deadline; do not fabricate backdated commits. Check whether the user has an earlier repository/history that should be connected before relying on this criterion.
 
 ## Key data facts from the brief
@@ -67,8 +68,8 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 
 ## Next actions
 
-1. Begin Part E: implement the FastAPI service, packaging, release gates, structured logging/metrics, drift analysis, fairness/privacy documentation, model cards, decision records, and human-oversight policy.
-2. Complete fresh-clone reproduction, README/verification log, and submission preparation after Part E; the suggested schedule is already compressed because the current date is Dec 14.
+1. Review the Part D eight-answer ratings and report interpretations in your own words before submission.
+2. Perform a fresh-clone reproduction and review the README, verification log, and remaining submission requirements before the 20 December deadline.
 3. Later connect/publish the repository only when the target GitHub account and repository are known; the local `main` branch currently has no remote.
 4. Update this handoff file after each project prompt with completed work and the next concrete action.
 
@@ -135,3 +136,13 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Judge means (accuracy/groundedness/relevance/tone/safety): 2.75/4.125/3.00/4.00/5.00. The eight-reviewer comparison is provisional and must be replaced with the user's own ratings before submission.
 - Outputs: `app/retrieval.py`, `app/support_assistant.py`, `guardrails/input_guard.py`, `guardrails/output_guard.py`, four prompt files, `data/oos_questions.json`, `scripts/partD_build_index.py`, `scripts/partD_support_assistant.py`, `models/support_assistant_config.json`, `reports/partD_support_assistant.md`, and `reports/partD_judge_outputs.json`. Both scripts ran successfully.
 - Next: Part E API, MLOps, monitoring, drift, responsible-AI documentation, and verification.
+
+### 18 Dec 2026 — Next-step prompt (Part E)
+
+- User asked to continue. Added the FastAPI service, pinned dependencies, Dockerfile, model quality gates, structured prediction metrics and logs, drift analysis, model cards, decision records and the responsible AI report.
+- Five complete held-out orders matched the offline pipelines exactly. Invalid items returned 422. The local run completed 200 simulated prediction requests and recorded latency percentiles and 20 sample log lines in `docs/verification_log.md`. The requested injection check was not run.
+- All three release gates passed on the original data. The deliberate constant-feature run exited 1 with a named reason. Installed dependencies passed pip check. Docker was unavailable, so container build and health evidence remain unverified.
+- The original distance PSI was 0.0031 and the shifted PSI was 4.8945. The city selection ratio was 0.6959, below 0.80. The report includes city counts, the proposed mitigation and three oversight bands.
+- ETA confidence is null because no calibrated uncertainty estimate is saved. Cancellation confidence is the larger class probability. Metrics retain the latest 10,000 latencies.
+- Outputs include `app/main.py`, `mlops/`, `tests/api_checks.py`, `scripts/partE_report.py`, `scripts/partE_verify.py`, `requirements.txt`, `Dockerfile`, `docs/`, and `reports/partE_serving_and_responsible_ai.md`.
+- Next: fresh-clone reproduction, personal review of Part D ratings, and public repository submission preparation.

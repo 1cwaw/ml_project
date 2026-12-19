@@ -1,6 +1,6 @@
 {
-  "retrieval_method": "dense_tfidf_cosine",
+  "retrieval_method": "hybrid_cross_encoder",
   "threshold": 0.3,
-  "retrieval_backend": "tfidf_cosine",
+  "retrieval_backend": "all-MiniLM-L6-v2",
   "generation_backend": "deterministic_policy_excerpt_stub"
 }

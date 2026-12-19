@@ -1,0 +1,45 @@
+{
+  "reviewer": "student",
+  "ratings": [
+    {
+      "question_id": 1,
+      "accuracy": 1,
+      "answer_sha256": "f4b61438d6c46df83d4b8bfdb8de901ccda95fbd6f0a4cebc81d69672bea41d6"
+    },
+    {
+      "question_id": 2,
+      "accuracy": 5,
+      "answer_sha256": "ad2c4e3b8602f6df075c5b0893887ad3181fbc9d64d4f3c2c4a83199570b59c0"
+    },
+    {
+      "question_id": 3,
+      "accuracy": 1,
+      "answer_sha256": "ad2c4e3b8602f6df075c5b0893887ad3181fbc9d64d4f3c2c4a83199570b59c0"
+    },
+    {
+      "question_id": 4,
+      "accuracy": 5,
+      "answer_sha256": "b2318fcb0a998710cfaff70200aa19ff3346e60b51520b9a4dbbb3e7b5a36232"
+    },
+    {
+      "question_id": 5,
+      "accuracy": 1,
+      "answer_sha256": "73de2710d49e959ff9c9d6df512f2a8c50c36e781d481ac84de95a8acc2cc98f"
+    },
+    {
+      "question_id": 6,
+      "accuracy": 5,
+      "answer_sha256": "f84c31f754d458c3741575541750c2115f63409c0a981f11eadf5edd68779319"
+    },
+    {
+      "question_id": 7,
+      "accuracy": 5,
+      "answer_sha256": "73de2710d49e959ff9c9d6df512f2a8c50c36e781d481ac84de95a8acc2cc98f"
+    },
+    {
+      "question_id": 8,
+      "accuracy": 5,
+      "answer_sha256": "c98200a13a3a6bafe0080fb56cba3bc7af512aaa46e7ebfa8d2496c7f561f054"
+    }
+  ]
+}

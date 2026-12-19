@@ -179,7 +179,7 @@ def answer(question: str) -> dict[str, Any]:
             method = str(config["retrieval_method"])
             threshold = float(config["threshold"])
         else:
-            method, threshold = "dense_tfidf_cosine", 0.35
+            method, threshold = "dense_minilm_cosine", 0.35
         _DEFAULT_ASSISTANT = SupportAssistant(
             PolicyRetriever.open(ROOT), retrieval_method=method, threshold=threshold, root=ROOT
         )

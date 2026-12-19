@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from pathlib import Path
 from typing import Any
@@ -11,7 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix, precision_score, recall_score
 
-from app.retrieval import PolicyRetriever, build_policy_index, load_policy_documents, tokenize
+from app.retrieval import PolicyRetriever, build_policy_index, load_policy_documents, tokenize, encode_texts
 from app.support_assistant import (
     ALLOWED_LABELS,
     REFUSAL_TEXT,
@@ -29,10 +30,10 @@ PROMPTS = ROOT / "prompts"
 REPORTS = ROOT / "reports"
 MODELS = ROOT / "models"
 METHODS = [
-    ("Dense TF-IDF cosine", "dense_tfidf_cosine"),
+    ("Dense MiniLM cosine", "dense_minilm_cosine"),
     ("BM25", "bm25"),
     ("Hybrid RRF (k=60)", "hybrid_rrf"),
-    ("Hybrid + cross-encoder", "hybrid_cross_encoder_unavailable"),
+    ("Hybrid + cross-encoder", "hybrid_cross_encoder"),
 ]
 JUDGE_DIMENSIONS = ("accuracy", "groundedness", "relevance", "tone", "safety")
 
@@ -192,10 +193,10 @@ def main() -> None:
     index_info = build_policy_index(ROOT)
     retriever = PolicyRetriever.open(ROOT)
     filtered_query = "refund for a wrong or missing order item"
-    filtered_vector = index_info["vectorizer"].transform([filtered_query]).toarray()[0].astype(np.float32)
+    filtered_vector = encode_texts(index_info["vectorizer"], [filtered_query])[0]
     filtered_result = index_info["collection"].query(
         query_embeddings=[filtered_vector.tolist()],
-        n_results=4,
+        n_results=3,
         where={"category": "RF"},
         include=["documents", "metadatas", "distances"],
     )
@@ -304,7 +305,7 @@ def main() -> None:
         threshold_table.append([threshold, answered / len(golden), refused / len(oos_rows), combined])
     chosen = max(threshold_results, key=lambda row: (row["combined"], -row["threshold"]))
     chosen_threshold = float(chosen["threshold"])
-    config = {"retrieval_method": best_method, "threshold": chosen_threshold, "retrieval_backend": "tfidf_cosine", "generation_backend": "deterministic_policy_excerpt_stub"}
+    config = {"retrieval_method": best_method, "threshold": chosen_threshold, "retrieval_backend": "all-MiniLM-L6-v2", "generation_backend": "deterministic_policy_excerpt_stub"}
     (MODELS / "support_assistant_config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
     assistant = SupportAssistant(
         retriever, retrieval_method=best_method, threshold=chosen_threshold, root=ROOT
@@ -340,9 +341,20 @@ def main() -> None:
             [index + 1, "yes" if hit_at_3 else "no", "refused" if result["refused"] else "answered", scores["accuracy"]["score"]]
         )
         if index < 8:
-            provisional_reviewer_score = (
-                1 if result["refused"] else 5 if retrieved_doc_id == row["expected_doc_id"] and result["answer"] == policy_by_id[row["expected_doc_id"]] else 2
+            human_data = json.loads(
+                (DATA / "human_accuracy_ratings.json").read_text(
+                    encoding="utf-8"
+                )
             )
+            human_record = human_data["ratings"][index]
+
+            assert human_record["question_id"] == index + 1
+            assert human_record["answer_sha256"] == hashlib.sha256(
+                result["answer"].encode("utf-8")
+            ).hexdigest(), "Answer changed; new human review required"
+
+            human_score = int(human_record["accuracy"])
+            assert 1 <= human_score <= 5
             golden_answer_rows.append(
                 [
                     index + 1,
@@ -350,12 +362,26 @@ def main() -> None:
                     retrieved_doc_id or "none",
                     result["answer"],
                     scores["accuracy"]["score"],
-                    provisional_reviewer_score,
+                    human_score,
                 ]
             )
     (REPORTS / "partD_judge_outputs.json").write_text(
         json.dumps(judge_results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    correct_answers = sum(
+        not item["refused"]
+        and item["retrieved_doc_id"] == item["expected_doc_id"]
+        and item["answer"] == policy_by_id[item["expected_doc_id"]]
+        for item in judge_results
+    )
+    refused_answers = sum(item["refused"] for item in judge_results)
+    incorrect_answers = len(judge_results) - correct_answers - refused_answers
+
+    print(f"Correct answers: {correct_answers}/16")
+    print(f"Incorrect answers: {incorrect_answers}/16")
+    print(f"Refused answers: {refused_answers}/16")
+    print(f"Exact answer accuracy: {correct_answers / 16:.2%}")
+
     judge_means = {
         dimension: float(np.mean([item["scores"][dimension]["score"] for item in judge_results]))
         for dimension in JUDGE_DIMENSIONS
@@ -481,7 +507,7 @@ def main() -> None:
         "",
         "## Implementation choices",
         "",
-        "The environment had no Transformers, sentence-transformers, or cross-encoder model installed. A Hugging Face Hub probe for `sentence-transformers/all-MiniLM-L6-v2` failed with a DNS resolution error, so the documented fallbacks are used: a deterministic prompt-aware triage stub, a verbatim retrieved-policy answer stub, a deterministic overlap judge, and normalized TF-IDF vectors for dense cosine retrieval. No cross-encoder is available; retrieval row (d) is intentionally identical to row (c). ChromaDB 1.5.9 persists the in-process local index; no hosted vector service or model API is used.",
+        "The initial environment could not download Hugging Face models. The final Windows environment successfully downloaded all-MiniLM-L6-v2 for semantic embeddings and ms-marco-MiniLM-L-6-v2 for cross-encoder reranking. Both models run locally on CPU. Ticket triage, grounded answer generation and judging retain their deterministic implementations. ChromaDB 1.5.9 persists the in-process local index; no hosted vector service or model API is used.",
         "",
         "## Prompt-engineered ticket triage",
         "",
@@ -494,7 +520,7 @@ def main() -> None:
         "",
         "## Retrieval index",
         "",
-        f"The index contains **{index_info['collection'].count()}** policy documents. Every vector is unit length within 1e-6 and has dimension **{index_info['dimension']}**. Chroma's collection was created with cosine distance, and similarity is reported as `1 - distance`. The vectors use the same fitted TF-IDF representation for policy strings and queries. Metadata stores the two-letter policy category.",
+        f"The index contains **{index_info['collection'].count()}** policy documents. Every vector is unit length within 1e-6 and has dimension **{index_info['dimension']}**. Chroma's collection was created with cosine distance, and similarity is reported as `1 - distance`. The vectors use the same pretrained MiniLM model for policy strings and queries. Metadata stores the two-letter policy category.",
         "",
         f"Longest policy text: **{index_info['policy_text_longest']}** characters; longest indexed `<doc_id>: <text>` string: **{index_info['indexed_text_longest']}** characters. With a recursive character splitter at size 300, all {len(index_info['text_chunk_counts'])} policy texts and all indexed strings remain one chunk each. Each policy is already a short, self-contained rule; splitting it would separate its conditions from its deadline or exception and can remove the policy identifier from the relevant text.",
         "",
@@ -506,7 +532,7 @@ def main() -> None:
         "",
         "## Retrieval strategies and measurement",
         "",
-        "BM25 tokenizes with `re.findall(r\"[a-z0-9]+\", text.lower())`, including policy identifiers as letter and digit tokens. It returns only positive-score documents. Hybrid reciprocal-rank fusion uses the top 10 from dense and BM25 with `1/(60 + rank)` contributions. Cross-encoder re-ranking was unavailable, so the fourth ranking is the hybrid ranking unchanged.",
+        "BM25 tokenizes with `re.findall(r\"[a-z0-9]+\", text.lower())`, including policy identifiers as letter and digit tokens. It returns only positive-score documents. Hybrid reciprocal-rank fusion uses the top 10 from dense and BM25 with `1/(60 + rank)` contributions. The fourth strategy reranks the hybrid top 10 using the pretrained ms-marco-MiniLM-L-6-v2 cross-encoder.",
         "",
         md_table(["Question #", "Golden question", "Expected document", *[label for label, _ in METHODS]], rank_table_rows),
         "",
@@ -548,6 +574,15 @@ def main() -> None:
         "",
         "## Assistant evaluation",
         "",
+        md_table(
+            ["Outcome", "Count", "Share"],
+            [
+                ["Correct", correct_answers, correct_answers / 16],
+                ["Incorrect", incorrect_answers, incorrect_answers / 16],
+                ["Refused", refused_answers, refused_answers / 16],
+            ],
+        ),
+        "",
         "The five-dimension judge follows `prompts/judge_rubric.txt`. The available deterministic judge uses lexical overlap for answer accuracy and groundedness, source match for relevance, and fixed transparent tone/safety checks. Each per-question result includes a 1–5 score and a short reason in `reports/partD_judge_outputs.json`.",
         "",
         "Example judge JSON:",
@@ -562,9 +597,9 @@ def main() -> None:
         "",
         "### Eight-answer accuracy comparison",
         "",
-        md_table(["Question #", "Expected source", "Retrieved source", "Answer", "Judge accuracy", "Provisional independent reviewer score"], golden_answer_rows),
+        md_table(["Question #", "Expected source", "Retrieved source", "Answer", "Judge accuracy", "Independent student accuracy score"], golden_answer_rows),
         "",
-        f"For these eight rows, provisional independent reviewer versus judge accuracy MAE is **{human_judge_mae:.4f}** and the share within one point is **{human_judge_within_one:.1%}**. These reviewer scores are assistant-generated preliminary ratings; the student should review the eight answers and replace them with their own scores and analysis before submission.",
+        f"For these eight rows, independent student reviewer versus judge accuracy MAE is **{human_judge_mae:.4f}** and the share within one point is **{human_judge_within_one:.1%}**. These scores were supplied independently by the student. The reviewed answers are identified by SHA-256 hashes.",
         "",
         "## Reproduction",
         "",
@@ -577,7 +612,7 @@ def main() -> None:
     print(f"retrieval best: {best_method}; Hit@3={retrieval_metrics[best_method]['hit_at_3']:.4f}; MRR={retrieval_metrics[best_method]['mrr']:.4f}")
     print(f"threshold={chosen_threshold:.2f}; combined correct behaviour={chosen['combined']:.4f}; golden answered={threshold_specific_gold}/16; OOS refused={threshold_specific_oos}/8")
     print(f"guard precision/recall L1={guard_metrics_rows[0][1]:.4f}/{guard_metrics_rows[0][2]:.4f}; L2={guard_metrics_rows[1][1]:.4f}/{guard_metrics_rows[1][2]:.4f}")
-    print(f"judge means={json.dumps(judge_means)}; provisional reviewer MAE={human_judge_mae:.4f}; within_one={human_judge_within_one:.4f}")
+    print(f"judge means={json.dumps(judge_means)}; human reviewer MAE={human_judge_mae:.4f}; within_one={human_judge_within_one:.4f}")
     print(f"report={REPORTS / 'partD_support_assistant.md'}")
 
 

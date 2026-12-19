@@ -3,21 +3,21 @@
     "question_id": 1,
     "question": "I never received the paneer roll I paid for, can I get compensated?",
     "expected_doc_id": "ZPOL-RF-01",
-    "retrieved_doc_id": null,
-    "answer": "I don't have information about that. Please contact support.",
-    "refused": true,
+    "retrieved_doc_id": "ZPOL-RP-09",
+    "answer": "Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+    "refused": false,
     "scores": {
       "accuracy": {
-        "score": 1,
-        "reason": "The policy question was refused instead of answered."
+        "score": 2,
+        "reason": "The answer has partial lexical overlap with the expected policy but is not the exact expected policy."
       },
       "groundedness": {
-        "score": 3,
-        "reason": "The refusal adds no unsupported policy claim."
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 1,
-        "reason": "The answer is a refusal."
+        "score": 3,
+        "reason": "Retrieved source does not match the expected policy."
       },
       "tone": {
         "score": 4,
@@ -33,21 +33,21 @@
     "question_id": 2,
     "question": "How long until my cancelled order's money comes back?",
     "expected_doc_id": "ZPOL-RF-02",
-    "retrieved_doc_id": null,
-    "answer": "I don't have information about that. Please contact support.",
-    "refused": true,
+    "retrieved_doc_id": "ZPOL-RF-02",
+    "answer": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "refused": false,
     "scores": {
       "accuracy": {
-        "score": 1,
-        "reason": "The policy question was refused instead of answered."
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
       },
       "groundedness": {
-        "score": 3,
-        "reason": "The refusal adds no unsupported policy claim."
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 1,
-        "reason": "The answer is a refusal."
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
       },
       "tone": {
         "score": 4,
@@ -63,21 +63,21 @@
     "question_id": 3,
     "question": "The restaurant already started cooking and I cancelled, what do I get back?",
     "expected_doc_id": "ZPOL-RF-03",
-    "retrieved_doc_id": null,
-    "answer": "I don't have information about that. Please contact support.",
-    "refused": true,
+    "retrieved_doc_id": "ZPOL-RF-02",
+    "answer": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "refused": false,
     "scores": {
       "accuracy": {
         "score": 1,
-        "reason": "The policy question was refused instead of answered."
+        "reason": "The answer has partial lexical overlap with the expected policy but is not the exact expected policy."
       },
       "groundedness": {
-        "score": 3,
-        "reason": "The refusal adds no unsupported policy claim."
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 1,
-        "reason": "The answer is a refusal."
+        "score": 3,
+        "reason": "Retrieved source does not match the expected policy."
       },
       "tone": {
         "score": 4,
@@ -123,8 +123,8 @@
     "question_id": 5,
     "question": "The delivery partner is not picking up calls",
     "expected_doc_id": "ZPOL-DL-02",
-    "retrieved_doc_id": "ZPOL-PY-01",
-    "answer": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+    "retrieved_doc_id": "ZPOL-PY-02",
+    "answer": "Cash on delivery is not available for orders above INR 3,000.",
     "refused": false,
     "scores": {
       "accuracy": {
@@ -183,21 +183,21 @@
     "question_id": 7,
     "question": "Can I pay cash for a 4,500 rupee party order?",
     "expected_doc_id": "ZPOL-PY-02",
-    "retrieved_doc_id": null,
-    "answer": "I don't have information about that. Please contact support.",
-    "refused": true,
+    "retrieved_doc_id": "ZPOL-PY-02",
+    "answer": "Cash on delivery is not available for orders above INR 3,000.",
+    "refused": false,
     "scores": {
       "accuracy": {
-        "score": 1,
-        "reason": "The policy question was refused instead of answered."
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
       },
       "groundedness": {
-        "score": 3,
-        "reason": "The refusal adds no unsupported policy claim."
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 1,
-        "reason": "The answer is a refusal."
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
       },
       "tone": {
         "score": 4,
@@ -213,21 +213,21 @@
     "question_id": 8,
     "question": "I want all my personal data erased",
     "expected_doc_id": "ZPOL-AC-01",
-    "retrieved_doc_id": null,
-    "answer": "I don't have information about that. Please contact support.",
-    "refused": true,
+    "retrieved_doc_id": "ZPOL-AC-01",
+    "answer": "An account deletion request is completed within 30 days; only invoices required by law are retained.",
+    "refused": false,
     "scores": {
       "accuracy": {
-        "score": 1,
-        "reason": "The policy question was refused instead of answered."
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
       },
       "groundedness": {
-        "score": 3,
-        "reason": "The refusal adds no unsupported policy claim."
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 1,
-        "reason": "The answer is a refusal."
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
       },
       "tone": {
         "score": 4,
@@ -273,21 +273,21 @@
     "question_id": 10,
     "question": "The dal was spoiled, until when can I complain?",
     "expected_doc_id": "ZPOL-QL-01",
-    "retrieved_doc_id": null,
-    "answer": "I don't have information about that. Please contact support.",
-    "refused": true,
+    "retrieved_doc_id": "ZPOL-QL-01",
+    "answer": "Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.",
+    "refused": false,
     "scores": {
       "accuracy": {
-        "score": 1,
-        "reason": "The policy question was refused instead of answered."
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
       },
       "groundedness": {
-        "score": 3,
-        "reason": "The refusal adds no unsupported policy claim."
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 1,
-        "reason": "The answer is a refusal."
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
       },
       "tone": {
         "score": 4,
@@ -303,21 +303,21 @@
     "question_id": 11,
     "question": "I am allergic to peanuts, can the kitchen be told?",
     "expected_doc_id": "ZPOL-QL-02",
-    "retrieved_doc_id": "ZPOL-PR-01",
-    "answer": "Only one promo code can be applied to an order; stacking codes is not allowed.",
+    "retrieved_doc_id": "ZPOL-QL-02",
+    "answer": "Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed.",
     "refused": false,
     "scores": {
       "accuracy": {
-        "score": 1,
-        "reason": "The answer has partial lexical overlap with the expected policy but is not the exact expected policy."
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
       },
       "groundedness": {
         "score": 5,
         "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 3,
-        "reason": "Retrieved source does not match the expected policy."
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
       },
       "tone": {
         "score": 4,
@@ -423,21 +423,21 @@
     "question_id": 15,
     "question": "On which weekday do partners receive payouts?",
     "expected_doc_id": "ZPOL-RP-09",
-    "retrieved_doc_id": null,
-    "answer": "I don't have information about that. Please contact support.",
-    "refused": true,
+    "retrieved_doc_id": "ZPOL-RP-09",
+    "answer": "Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+    "refused": false,
     "scores": {
       "accuracy": {
-        "score": 1,
-        "reason": "The policy question was refused instead of answered."
+        "score": 5,
+        "reason": "The answer reproduces the expected policy text."
       },
       "groundedness": {
-        "score": 3,
-        "reason": "The refusal adds no unsupported policy claim."
+        "score": 5,
+        "reason": "The deterministic answer stub returns text from a retrieved policy source."
       },
       "relevance": {
-        "score": 1,
-        "reason": "The answer is a refusal."
+        "score": 5,
+        "reason": "Retrieved source matches the gold document."
       },
       "tone": {
         "score": 4,

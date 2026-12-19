@@ -161,3 +161,48 @@ $env:PYTHONPATH = "."
 The generator prints source counts. Part A prints cleaning and split counts. Part B prints selected model metrics and the cancellation threshold. Part C prints segment, anomaly and recommendation metrics. Part D prints index, retrieval and threshold results. Part E prints fairness and drift metrics followed by the API and gate exit statuses.
 
 The main folders hold data, shared Python modules, saved models, reports, prompts, and verification documentation. The local Chroma store and prediction logs are recreated at runtime.
+
+
+## Final support assistant configuration
+
+The final implementation uses:
+
+- Sentence Transformer: sentence-transformers/all-MiniLM-L6-v2.
+- Normalised 384-dimensional semantic embeddings.
+- Local ChromaDB cosine similarity.
+- BM25 keyword retrieval.
+- Reciprocal rank fusion with k=60.
+- Cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2.
+- Deterministic ticket triage, policy answer and judge stubs.
+- Selected similarity threshold: 0.30.
+
+Both pretrained retrieval models run locally on CPU.
+An initial internet download is required, but no API key
+or paid service is needed.
+
+### Retrieval upgrade results
+
+| Metric | Original TF-IDF | Final semantic retrieval |
+| --- | --- | --- |
+| Hit Rate at 3 | 0.7500 | 0.8750 |
+| Mean Reciprocal Rank | 0.6224 | 0.8620 |
+| Correct answers | 7/16 | 13/16 |
+| Incorrect answers | 2/16 | 3/16 |
+| Refused golden questions | 7/16 | 0/16 |
+| Exact answer accuracy | 43.75% | 81.25% |
+| Combined correct behaviour | 0.5833 | 0.8750 |
+| Out-of-scope refusals | 5/8 | 5/8 |
+
+The final system still has retrieval errors and must not
+be treated as a production-ready customer support service.
+
+Independent student ratings are stored in
+data/human_accuracy_ratings.json and are loaded by the
+Part D evaluation script.
+
+Docker is not installed on the development machine.
+The assignment-approved local Uvicorn verification
+alternative was used.
+
+The original Git history has been preserved. The
+eight-distinct-calendar-days requirement was not met.

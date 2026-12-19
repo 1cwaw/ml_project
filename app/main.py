@@ -7,6 +7,7 @@ from pathlib import Path
 from time import perf_counter
 from typing import Literal
 
+import chromadb
 import joblib
 import pandas as pd
 from fastapi import FastAPI, Request
@@ -23,7 +24,7 @@ from src.features import ETA_FEATURES
 ROOT = Path(__file__).resolve().parents[1]
 ETA_VERSION = "eta-lasso-v1"
 CANCEL_VERSION = "cancel-logistic-v1"
-SUPPORT_VERSION = "policy-tfidf-v1"
+SUPPORT_VERSION = "policy-minilm-v2"
 
 
 class OrderRequest(BaseModel):
@@ -59,12 +60,16 @@ async def lifespan(application: FastAPI):
         (ROOT / "models" / "cancel_threshold.json").read_text(encoding="utf-8")
     )["threshold"]
     application.state.monitor = PredictionMonitor(ROOT / "logs" / "predictions.jsonl")
-    if not (ROOT / "chroma_store" / "chroma.sqlite3").exists():
+    try:
+        retriever = PolicyRetriever.open(ROOT)
+    except (ValueError, chromadb.errors.NotFoundError):
         build_policy_index(ROOT)
-    if (ROOT / "chroma_store" / "chroma.sqlite3").exists():
+        retriever = PolicyRetriever.open(ROOT)
+
+    if retriever is not None:
         config = json.loads((ROOT / "models" / "support_assistant_config.json").read_text(encoding="utf-8"))
         application.state.support = SupportAssistant(
-            PolicyRetriever.open(ROOT),
+            retriever,
             retrieval_method=config["retrieval_method"],
             threshold=config["threshold"],
             root=ROOT,

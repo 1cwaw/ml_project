@@ -12,10 +12,13 @@ from typing import Any
 
 import chromadb
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sentence_transformers import SentenceTransformer, CrossEncoder
+from functools import lru_cache
 
 
-COLLECTION_NAME = "zomato_policy_cosine"
+COLLECTION_NAME = "zomato_policy_minilm_cosine"
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
@@ -60,19 +63,33 @@ def load_policy_documents(root: Path) -> list[dict[str, str]]:
     ]
 
 
-def make_vectorizer() -> TfidfVectorizer:
-    # Permitted sentence-embedding fallback: normalized TF-IDF vectors.
-    return TfidfVectorizer(token_pattern=r"(?u)\b\w+\b", lowercase=True, norm="l2")
+@lru_cache(maxsize=1)
+def make_vectorizer() -> SentenceTransformer:
+    return SentenceTransformer(EMBEDDING_MODEL, device="cpu")
+
+
+@lru_cache(maxsize=1)
+def get_cross_encoder() -> CrossEncoder:
+    return CrossEncoder(RERANKER_MODEL, device="cpu")
+
+
+def encode_texts(model, texts):
+    return model.encode(
+        texts,
+        normalize_embeddings=True,
+        convert_to_numpy=True,
+        show_progress_bar=False,
+    ).astype(np.float32)
 
 
 def build_policy_index(root: Path) -> dict[str, Any]:
     docs = load_policy_documents(root)
     indexed_texts = [record["indexed_text"] for record in docs]
     vectorizer = make_vectorizer()
-    matrix = vectorizer.fit_transform(indexed_texts).toarray().astype(np.float32)
+    matrix = encode_texts(vectorizer, indexed_texts)
     norms = np.linalg.norm(matrix, axis=1)
     assert matrix.shape[0] == len(docs) == 18
-    assert matrix.shape[1] > 0
+    assert matrix.shape[1] == 384
     assert np.allclose(norms, 1.0, atol=1e-6)
     text_longest = max(len(record["text"]) for record in docs)
     indexed_longest = max(len(record["indexed_text"]) for record in docs)
@@ -117,7 +134,7 @@ def build_policy_index(root: Path) -> dict[str, Any]:
 @dataclass
 class PolicyRetriever:
     docs: list[dict[str, str]]
-    vectorizer: TfidfVectorizer
+    vectorizer: SentenceTransformer
     matrix: np.ndarray
     collection: Any
 
@@ -125,10 +142,10 @@ class PolicyRetriever:
     def open(cls, root: Path) -> "PolicyRetriever":
         docs = load_policy_documents(root)
         vectorizer = make_vectorizer()
-        matrix = vectorizer.fit_transform([record["indexed_text"] for record in docs]).toarray().astype(np.float32)
+        matrix = encode_texts(vectorizer, [record["indexed_text"] for record in docs])
         norms = np.linalg.norm(matrix, axis=1)
         if not np.allclose(norms, 1.0, atol=1e-6):
-            raise ValueError("Policy TF-IDF vectors are not unit length")
+            raise ValueError("Policy MiniLM embeddings are not unit length")
         client = chromadb.PersistentClient(path=str(root / "chroma_store"))
         collection = client.get_collection(COLLECTION_NAME)
         if collection.count() != len(docs):
@@ -142,7 +159,7 @@ class PolicyRetriever:
         limit: int = 10,
         category: str | None = None,
     ) -> list[dict[str, Any]]:
-        query_vector = self.vectorizer.transform([query]).toarray().astype(np.float32)[0]
+        query_vector = encode_texts(self.vectorizer, [query])[0]
         if not np.linalg.norm(query_vector):
             return []
         count = self.collection.count()
@@ -223,14 +240,36 @@ class PolicyRetriever:
         return result[:limit]
 
     def search(self, query: str, method: str, *, limit: int = 10) -> list[dict[str, Any]]:
-        if method == "dense_tfidf_cosine":
+        if method == "dense_minilm_cosine":
             return self.dense_search(query, limit=limit)
         if method == "bm25":
             return self.bm25_search(query, limit=limit)
         if method == "hybrid_rrf":
             return self.hybrid_search(query, limit=limit, rrf_k=60)
-        if method == "hybrid_cross_encoder_unavailable":
-            # The brief permits row (d) to equal (c) when no cross-encoder is available.
-            return self.hybrid_search(query, limit=limit, rrf_k=60)
+        if method == "hybrid_cross_encoder":
+            candidates = self.hybrid_search(query, limit=10, rrf_k=60)
+
+            if not candidates:
+                return []
+
+            pairs = [
+                (query, record["indexed_text"])
+                for record in candidates
+            ]
+
+            scores = get_cross_encoder().predict(
+                pairs, show_progress_bar=False
+            )
+
+            ranked = [
+                {**record, "score": float(score)}
+                for record, score in zip(candidates, scores)
+            ]
+
+            ranked.sort(
+                key=lambda record: (-record["score"], record["doc_id"])
+            )
+
+            return ranked[:limit]
         raise ValueError(f"Unknown retrieval method: {method}")
 

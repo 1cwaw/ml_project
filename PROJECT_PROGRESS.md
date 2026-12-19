@@ -164,3 +164,28 @@ Build one reproducible public GitHub repository on branch `main` for the synthet
 - Git history preserved: 12 commits across December 14 and 18 only. No fabricated commits.
 
 Next: run the updated local and Docker verification scripts in the original Python 3.11 environment, review the assignment brief, and commit genuine changes.
+
+
+## 20 December 2026 - Final evaluation and submission preparation
+
+- Git installed successfully on Windows.
+- Original repository history preserved on main.
+- API equality, validation, injection and release gate tests passed.
+- Local Uvicorn health endpoint returned status ok.
+- MiniLM semantic embeddings and cross-encoder downloaded successfully.
+- Chroma index verified: 18 documents, 384 dimensions, unit norms.
+- Hybrid cross-encoder selected: Hit@3 0.8750, MRR 0.8620.
+- Similarity threshold selected: 0.30.
+- Correct answers improved from 7/16 to 13/16.
+- Final golden answers: 13 correct, 3 incorrect, 0 refused.
+- Out-of-scope questions refused: 5/8.
+- Student independently rated questions 1 through 8.
+- Student ratings: 1, 5, 1, 5, 1, 5, 5, 5.
+- Human-versus-judge MAE: 0.1250.
+- Agreement within one point: 100 percent.
+- Exact agreement: 87.5 percent.
+- Human ratings saved with answer hashes for reproducibility.
+- Docker unavailable; permitted local alternative used.
+- Eight-day Git history requirement remains unmet.
+- Next: rerun final tests, review reports, commit and
+  perform fresh-clone reproduction before publication.

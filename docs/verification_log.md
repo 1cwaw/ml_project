@@ -10,35 +10,42 @@ Exit status 0
     GET /, /health, /info and POST /support/ask returned 200
     Five offline comparisons passed. Max ETA difference 0, cancellation difference 0
     Invalid items=0 returned 422. Optional missing values were imputed. Both pipelines start with build_features
-    200 simulated requests completed. LATENCY_200_MS {"p50": 10.12790000095265, "p95": 20.258480012125766, "p99": 66.1844389997713}
-    Monitoring {"total_predictions": 214, "total_errors": 1, "last_100_cancel_flag_share": 0.4, "latency_ms": {"p50": 10.270250000758097, "p95": 24.512169993977285, "p99": 72.58619300133435}}
+    200 simulated requests completed. LATENCY_200_MS {"p50": 8.752800007641781, "p95": 13.896915000077568, "p99": 15.679685998766207}
+    Monitoring {"total_predictions": 214, "total_errors": 1, "last_100_cancel_flag_share": 0.4, "latency_ms": {"p50": 8.767699997406453, "p95": 14.374795003823236, "p99": 55.51050599548054}}
     Sample log lines
-    {"timestamp": "2026-12-19T21:09:53.459760+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 50.215923152454494, "confidence": null, "latency_ms": 9.619}
-    {"timestamp": "2026-12-19T21:09:53.472222+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.20625706025576854, "flag": true}, "confidence": 0.7937429397442315, "latency_ms": 8.6102}
-    {"timestamp": "2026-12-19T21:09:53.485034+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 57.50880276592956, "confidence": null, "latency_ms": 10.2706}
-    {"timestamp": "2026-12-19T21:09:53.497273+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.007455771561886358, "flag": false}, "confidence": 0.9925442284381136, "latency_ms": 9.2029}
-    {"timestamp": "2026-12-19T21:09:53.509445+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 58.1244862726469, "confidence": null, "latency_ms": 8.7062}
-    {"timestamp": "2026-12-19T21:09:53.521988+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.019345795005892036, "flag": false}, "confidence": 0.9806542049941079, "latency_ms": 9.1421}
-    {"timestamp": "2026-12-19T21:09:53.530311+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 59.15186952482527, "confidence": null, "latency_ms": 8.8237}
-    {"timestamp": "2026-12-19T21:09:53.545077+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.011092385118416908, "flag": false}, "confidence": 0.9889076148815831, "latency_ms": 7.4944}
-    {"timestamp": "2026-12-19T21:09:53.550424+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 37.374355437531776, "confidence": null, "latency_ms": 9.0314}
-    {"timestamp": "2026-12-19T21:09:53.569456+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.5299211725391472, "flag": true}, "confidence": 0.5299211725391472, "latency_ms": 9.0723}
-    {"timestamp": "2026-12-19T21:09:53.580680+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 50.215923152454494, "confidence": null, "latency_ms": 9.5492}
-    {"timestamp": "2026-12-19T21:09:53.592239+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.20625706025576854, "flag": true}, "confidence": 0.7937429397442315, "latency_ms": 8.5708}
-    {"timestamp": "2026-12-19T21:09:53.603278+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 57.50880276592956, "confidence": null, "latency_ms": 8.3957}
-    {"timestamp": "2026-12-19T21:09:53.614313+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.007455771561886358, "flag": false}, "confidence": 0.9925442284381136, "latency_ms": 8.5371}
-    {"timestamp": "2026-12-19T21:09:53.625318+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 58.1244862726469, "confidence": null, "latency_ms": 8.2721}
-    {"timestamp": "2026-12-19T21:09:53.637354+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.019345795005892036, "flag": false}, "confidence": 0.9806542049941079, "latency_ms": 8.8805}
-    {"timestamp": "2026-12-19T21:09:53.649905+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 59.15186952482527, "confidence": null, "latency_ms": 9.2598}
-    {"timestamp": "2026-12-19T21:09:53.662773+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.011092385118416908, "flag": false}, "confidence": 0.9889076148815831, "latency_ms": 10.3571}
-    {"timestamp": "2026-12-19T21:09:53.675819+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 37.374355437531776, "confidence": null, "latency_ms": 14.3393}
-    {"timestamp": "2026-12-19T21:09:53.687151+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.5299211725391472, "flag": true}, "confidence": 0.5299211725391472, "latency_ms": 9.2205}
+    {"timestamp": "2026-12-19T21:52:43.730780+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 50.215923152454494, "confidence": null, "latency_ms": 11.3363}
+    {"timestamp": "2026-12-19T21:52:43.739657+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.20625706025576854, "flag": true}, "confidence": 0.7937429397442315, "latency_ms": 7.443}
+    {"timestamp": "2026-12-19T21:52:43.750685+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 57.50880276592956, "confidence": null, "latency_ms": 8.1381}
+    {"timestamp": "2026-12-19T21:52:43.758300+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.007455771561886358, "flag": false}, "confidence": 0.9925442284381136, "latency_ms": 7.963}
+    {"timestamp": "2026-12-19T21:52:43.765176+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 58.1244862726469, "confidence": null, "latency_ms": 7.6201}
+    {"timestamp": "2026-12-19T21:52:43.778215+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.019345795005892036, "flag": false}, "confidence": 0.9806542049941079, "latency_ms": 7.6083}
+    {"timestamp": "2026-12-19T21:52:43.791926+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 59.15186952482527, "confidence": null, "latency_ms": 10.3072}
+    {"timestamp": "2026-12-19T21:52:43.807984+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.011092385118416908, "flag": false}, "confidence": 0.9889076148815831, "latency_ms": 10.0945}
+    {"timestamp": "2026-12-19T21:52:43.809999+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 37.374355437531776, "confidence": null, "latency_ms": 7.5784}
+    {"timestamp": "2026-12-19T21:52:43.825879+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.5299211725391472, "flag": true}, "confidence": 0.5299211725391472, "latency_ms": 9.1749}
+    {"timestamp": "2026-12-19T21:52:43.841713+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 50.215923152454494, "confidence": null, "latency_ms": 9.2479}
+    {"timestamp": "2026-12-19T21:52:43.855313+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.20625706025576854, "flag": true}, "confidence": 0.7937429397442315, "latency_ms": 8.6602}
+    {"timestamp": "2026-12-19T21:52:43.875607+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 57.50880276592956, "confidence": null, "latency_ms": 9.4047}
+    {"timestamp": "2026-12-19T21:52:43.887378+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.007455771561886358, "flag": false}, "confidence": 0.9925442284381136, "latency_ms": 7.6218}
+    {"timestamp": "2026-12-19T21:52:43.896109+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 58.1244862726469, "confidence": null, "latency_ms": 7.2773}
+    {"timestamp": "2026-12-19T21:52:43.906299+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.019345795005892036, "flag": false}, "confidence": 0.9806542049941079, "latency_ms": 8.3204}
+    {"timestamp": "2026-12-19T21:52:43.916885+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 59.15186952482527, "confidence": null, "latency_ms": 9.0443}
+    {"timestamp": "2026-12-19T21:52:43.930691+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.011092385118416908, "flag": false}, "confidence": 0.9889076148815831, "latency_ms": 8.3784}
+    {"timestamp": "2026-12-19T21:52:43.940331+00:00", "model_version": "eta-lasso-v1", "endpoint": "/predict/eta", "prediction": 37.374355437531776, "confidence": null, "latency_ms": 7.8151}
+    {"timestamp": "2026-12-19T21:52:43.948461+00:00", "model_version": "cancel-logistic-v1", "endpoint": "/predict/cancel-risk", "prediction": {"cancel_probability": 0.5299211725391472, "flag": true}, "confidence": 0.5299211725391472, "latency_ms": 14.7893}
+    
+    Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+    Loading weights: 100%|##########| 103/103 [00:00<00:00, 3767.42it/s]
+    Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+    
+    Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+    Loading weights: 100%|##########| 105/105 [00:00<00:00, 1884.06it/s]
 
 Latency for the 200 simulated requests in milliseconds
 
 | P50 | P95 | P99 |
 | --- | --- | --- |
-| 10.1279 | 20.2585 | 66.1844 |
+| 8.7528 | 13.8969 | 15.6797 |
 
 P99 shows the experience of slow requests that an average can hide.
 
@@ -126,8 +133,7 @@ The container commands are docker build -t order-intelligence . and docker run -
 
 ## Local Uvicorn verification
 
-Docker is not installed on the Windows development machine.
-The assignment-approved local Uvicorn alternative was used.
+Docker is unavailable on the Windows development machine.
 
 Command:
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
@@ -140,4 +146,4 @@ status
 ------
 ok
 
-Result: PASS. The locally served API returned the expected health status.
+Result: PASS.

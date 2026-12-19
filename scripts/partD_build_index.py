@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from app.retrieval import build_policy_index
+from app.retrieval import build_policy_index, encode_texts
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     result = build_policy_index(ROOT)
-    query_vector = result["vectorizer"].transform(["refund for a wrong or missing order item"]).toarray()[0]
+    query_vector = encode_texts(result["vectorizer"], ["refund for a wrong or missing order item"])[0]
     filtered = result["collection"].query(
         query_embeddings=[query_vector.astype("float32").tolist()],
-        n_results=4,
+        n_results=3,
         where={"category": "RF"},
         include=["documents", "metadatas", "distances"],
     )
@@ -31,7 +31,7 @@ def main() -> None:
         )
     ]
     print(f"collection={result['collection'].name}; count={result['collection'].count()}")
-    print(f"embedding_backend=normalized_tfidf; dimension={result['dimension']}; unit_norms=verified")
+    print(f"embedding_backend=all-MiniLM-L6-v2; dimension={result['dimension']}; unit_norms=verified")
     print(
         f"longest_policy_text={result['policy_text_longest']}; "
         f"longest_indexed_text={result['indexed_text_longest']}; "

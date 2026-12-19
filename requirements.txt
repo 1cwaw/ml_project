@@ -14,3 +14,8 @@ pydantic==2.14.4
 starlette==1.10.0
 httpx==0.29.0
 httpx2==2.18.1
+sentence-transformers==6.3.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface-hub==2.8.0

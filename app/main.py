@@ -15,7 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from app.retrieval import PolicyRetriever
+from app.retrieval import PolicyRetriever, build_policy_index
 from app.support_assistant import REFUSAL_TEXT, SupportAssistant
 from mlops.monitoring import PredictionMonitor
 from src.features import ETA_FEATURES
@@ -59,7 +59,8 @@ async def lifespan(application: FastAPI):
         (ROOT / "models" / "cancel_threshold.json").read_text(encoding="utf-8")
     )["threshold"]
     application.state.monitor = PredictionMonitor(ROOT / "logs" / "predictions.jsonl")
-    application.state.support = None
+    if not (ROOT / "chroma_store" / "chroma.sqlite3").exists():
+        build_policy_index(ROOT)
     if (ROOT / "chroma_store" / "chroma.sqlite3").exists():
         config = json.loads((ROOT / "models" / "support_assistant_config.json").read_text(encoding="utf-8"))
         application.state.support = SupportAssistant(

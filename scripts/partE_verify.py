@@ -1,6 +1,7 @@
 """Capture local API and release-gate evidence for the handoff."""
 
 from pathlib import Path
+import os
 import json
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(args):
     completed = subprocess.run([sys.executable, *args], cwd=ROOT, text=True,
-                               capture_output=True, encoding="utf-8", errors="replace")
+                               env={**os.environ, "PYTHONPATH": str(ROOT)}, capture_output=True, encoding="utf-8", errors="replace")
     return completed.returncode, completed.stdout + completed.stderr
 
 
@@ -33,9 +34,9 @@ def main():
         f"Exit status {api_status}", "", "    " + api_output.strip().replace("\n", "\n    "), "",
         "Latency for the 200 simulated requests in milliseconds", "",
         "| P50 | P95 | P99 |", "| --- | --- | --- |",
-        "| " + " | ".join(f"{latency.get(key, 0):.4f}" for key in ("p50", "p95", "p99")) + " |", "",
+        "| " + " | ".join(f"{latency[key]:.4f}" if key in latency else "not measured" for key in ("p50", "p95", "p99")) + " |", "",
         "P99 shows the experience of slow requests that an average can hide.", "",
-        "The requested injection check was not run. The local checks cover endpoint responses, validation and prediction parity.", "",
+        ("API injection check passed." if api_status == 0 and "API injection check passed" in api_output else "API injection check not verified; inspect output above."), "",
         "ETA confidence is null because the point regression model has no calibrated uncertainty estimate. Cancellation confidence is the larger of the two class probabilities.", "",
         "## Release gates", "",
         "Command python -m mlops.pipeline_gates", "",

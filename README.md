@@ -119,7 +119,7 @@ The build script reports `count=18`, normalized vector dimension 201, and the ca
 
 The service uses the saved pipelines and threshold. Model quality checks, local prediction metrics, drift comparisons, model cards, decision records, and the oversight policy are included. Prediction logs omit request bodies and identifiers. ETA confidence is null because the point model has no calibrated uncertainty estimate. Cancellation confidence is the larger class probability. The latency distribution retains the latest 10,000 observations.
 
-Docker was unavailable in the local environment. The Dockerfile is included and the service was verified locally. The requested injection check was not run. See `docs/verification_log.md` for the executed checks, timings, and gate results.
+Docker was unavailable in the local environment. The Dockerfile is included and the service was verified locally. The original run did not include injection testing. An API injection assertion and Docker verification runner have now been added; see the follow-up evidence in docs/partE_followup.md. See `docs/verification_log.md` for the executed checks, timings, and gate results.
 
 Run the API from the repository root in PowerShell
 
@@ -128,7 +128,15 @@ $env:PYTHONPATH = "."
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-The health response is {"status":"ok"}. Build the local policy index before starting the service to enable policy answers. Without the index the support endpoint returns the standard refusal.
+The health response is {"status":"ok"}. The service automatically builds the policy index when it is absent.
+
+To verify Docker with Docker Desktop running:
+
+```powershell
+.venv/Scripts/python.exe scripts/partE_docker_verify.py
+```
+
+The runner records actual build, health, injection and prediction evidence in `docs/docker_verification.md`.
 
 ## Reproduction order
 

@@ -1,4 +1,4 @@
-# Zomato Order Intelligence Platform
+# Order Intelligence Platform
 
 This repository is the capstone implementation of a synthetic food-delivery order intelligence system. It will contain the data pipeline, ETA and cancellation models, customer intelligence analyses, a policy support assistant, and a monitored API.
 

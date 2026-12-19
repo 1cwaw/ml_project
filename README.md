@@ -100,20 +100,43 @@ $env:PYTHONPATH = "."
 
 The script regenerates `reports/partC_customer_intelligence.md`. It uses only the supplied deterministic synthetic data; the detector metrics are scored against the planted anomaly labels.
 
-### Part D support assistant
+## Part D — Support Assistant
 
-The Hugging Face model probe failed because the model host could not be resolved from this environment. The documented free fallbacks are used: deterministic ticket-triage, grounded-answer, and overlap-judge stubs; normalized TF-IDF vectors for dense retrieval; and no cross-encoder (the fourth retrieval row equals the hybrid row). ChromaDB 1.5.9 stores the cosine index locally in the ignored `chroma_store/` directory.
+The final support assistant uses `sentence-transformers/all-MiniLM-L6-v2` to generate normalised 384-dimensional semantic embeddings. ChromaDB 1.5.9 stores the cosine-similarity index locally. Retrieval combines semantic search, BM25 keyword search, reciprocal rank fusion (k=60), and cross-encoder reranking using `cross-encoder/ms-marco-MiniLM-L-6-v2`.
 
-Install the Part D vector store dependency, then rebuild and evaluate the assistant:
+Ticket triage, grounded answer generation and automated judging use deterministic local stubs. Both pretrained retrieval models run on CPU and require only an initial internet download. No paid service or API key is required.
+
+### Reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install chromadb==1.5.9
 $env:PYTHONPATH = "."
 .\.venv\Scripts\python.exe scripts/partD_build_index.py
 .\.venv\Scripts\python.exe scripts/partD_support_assistant.py
 ```
 
-The build script reports `count=18`, normalized vector dimension 201, and the category-filtered query (which ranks `ZPOL-RF-01` first). The evaluation script prints both 100-ticket triage accuracies (1.0000/1.0000), the selected retriever/threshold (dense TF-IDF/0.30), and the threshold result (9/16 golden answered, 5/8 OOS refused); it regenerates `reports/partD_support_assistant.md`, `reports/partD_judge_outputs.json`, and `models/support_assistant_config.json`. Before submission, review the report, replace the eight explicitly provisional reviewer scores with your own ratings, and rewrite the interpretations in your own words.
+### Final results
+
+| Metric | Result |
+|---|---:|
+| Indexed policy documents | 18 |
+| Embedding dimensions | 384 |
+| Zero-shot triage accuracy | 100% |
+| Few-shot triage accuracy | 100% |
+| Hit Rate@3 | 87.50% |
+| Mean Reciprocal Rank | 0.8620 |
+| Similarity threshold | 0.30 |
+| Correct golden answers | 13/16 |
+| Incorrect golden answers | 3/16 |
+| Refused golden questions | 0/16 |
+| Exact answer accuracy | 81.25% |
+| Out-of-scope refusal rate | 62.50% |
+| Combined correct-behaviour rate | 87.50% |
+| Human–judge mean absolute difference | 0.1250 |
+| Human–judge agreement within one point | 100% |
+
+The semantic retrieval upgrade improved exact answer accuracy from 43.75% to 81.25%. However, incorrect policy retrieval and insufficient rejection of out-of-scope questions remain limitations. Human oversight is necessary before real-world deployment.
+
+Independent student ratings are stored in `data/human_accuracy_ratings.json`. The evaluation script reproduces the results and regenerates the Part D report, judge outputs and support assistant configuration.
 
 ## Part E and service
 

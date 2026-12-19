@@ -138,28 +138,7 @@ The semantic retrieval upgrade improved exact answer accuracy from 43.75% to 81.
 
 Independent student ratings are stored in `data/human_accuracy_ratings.json`. The evaluation script reproduces the results and regenerates the Part D report, judge outputs and support assistant configuration.
 
-## Part E and service
-
-The service uses the saved pipelines and threshold. Model quality checks, local prediction metrics, drift comparisons, model cards, decision records, and the oversight policy are included. Prediction logs omit request bodies and identifiers. ETA confidence is null because the point model has no calibrated uncertainty estimate. Cancellation confidence is the larger class probability. The latency distribution retains the latest 10,000 observations.
-
-Docker was unavailable in the local environment. The Dockerfile is included and the service was verified locally. The original run did not include injection testing. An API injection assertion and Docker verification runner have now been added; see the follow-up evidence in docs/partE_followup.md. See `docs/verification_log.md` for the executed checks, timings, and gate results.
-
-Run the API from the repository root in PowerShell
-
-```powershell
-$env:PYTHONPATH = "."
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-The health response is {"status":"ok"}. The service automatically builds the policy index when it is absent.
-
-To verify Docker with Docker Desktop running:
-
-```powershell
-.venv/Scripts/python.exe scripts/partE_docker_verify.py
-```
-
-The runner records actual build, health, injection and prediction evidence in `docs/docker_verification.md`.
+Docker was unavailable on the Windows development machine, so the assignment-approved local Uvicorn alternative was used. API endpoint validation, offline prediction equality, prompt-injection refusal, 200 simulated requests, structured monitoring, and passing and deliberately failing release gates were successfully verified. The local Uvicorn health endpoint returned the expected status. The Dockerfile and Docker verification script are included, but container execution was not performed. Actual verification evidence is recorded in `docs/verification_log.md`.
 
 ## Reproduction order
 
